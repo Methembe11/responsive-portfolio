@@ -1068,5 +1068,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-// Project category filters
-(function(){const buttons=[...document.querySelectorAll('.project-filter')];const cards=[...document.querySelectorAll('.project-card')];if(!buttons.length)return;buttons.forEach(button=>button.addEventListener('click',()=>{const filter=button.dataset.filter;buttons.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});cards.forEach(card=>{const category=card.dataset.category||'websites';card.hidden=filter!=='all'&&category!==filter;});}));})();
+
+/* Project filters + progressive project disclosure. */
+(function(){
+ const section=document.querySelector('#projects');if(!section)return;
+ const buttons=[...section.querySelectorAll('.project-filter')];
+ const cards=[...section.querySelectorAll('.project-card')];
+ const moreButton=section.querySelector('#projectsMore');
+ const countLabel=section.querySelector('#projectsCount');
+ const initialVisible=6;let activeFilter='all';let expanded=false;
+ const matches=()=>cards.filter(card=>activeFilter==='all'||(card.dataset.category||'websites').split(/\s+/).includes(activeFilter));
+ function render(){
+  const visible=matches();cards.forEach(card=>card.hidden=true);
+  visible.forEach((card,index)=>card.hidden=!expanded&&index>=initialVisible);
+  moreButton.hidden=visible.length<=initialVisible;
+  moreButton.setAttribute('aria-expanded',String(expanded));
+  moreButton.innerHTML=expanded?'Show fewer projects <i class="fas fa-arrow-up" aria-hidden="true"></i>':'View more projects <i class="fas fa-arrow-down" aria-hidden="true"></i>';
+  countLabel.textContent=expanded?'Showing all '+visible.length+' projects':'Showing '+Math.min(visible.length,initialVisible)+' of '+visible.length+' projects';
+ }
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  activeFilter=button.dataset.filter||'all';expanded=false;
+  buttons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});
+  render();
+ }));
+ moreButton.addEventListener('click',()=>{
+  expanded=!expanded;render();
+  if(!expanded)section.querySelector('.projects-grid').scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ render();
+})();
+document.querySelectorAll('#projects .btn-case-study').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const panel=button.closest('.project-card')?.querySelector('.case-study-panel');if(!panel)return;
+  const open=!panel.classList.contains('active');panel.classList.toggle('active',open);button.classList.toggle('active',open);button.setAttribute('aria-expanded',String(open));
+ });
+});
