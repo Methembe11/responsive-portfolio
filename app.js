@@ -178,61 +178,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ============================================
-  // BOOT SEQUENCE LOADER
-  // ============================================
-  const loader = document.getElementById("loader");
-  const loaderCounter = document.getElementById("loaderCounter");
-  const loaderBar = document.getElementById("loaderBar");
-  const loaderStatus = document.getElementById("loaderStatus");
-
-  const bootMessages = [
-    "initializing system...",
-    "loading modules...",
-    "configuring ui...",
-    "preparing assets...",
-    "setting up workspace...",
-    "calibrating interfaces...",
-    "syncing data...",
-    "rendering components...",
-    "optimizing layout...",
-    "system ready."
-  ];
-
-  let count = 0;
-  const targetCount = 99;
-  const totalDuration = 2400;
-  const stepTime = totalDuration / targetCount;
-
-  function runBootSequence() {
-    const interval = setInterval(() => {
-      count++;
-      if (count > targetCount) count = targetCount;
-
-      loaderCounter.textContent = count < 10 ? "0" + count : count;
-      loaderBar.style.width = count + "%";
-
-      const msgIndex = Math.floor((count / targetCount) * (bootMessages.length - 1));
-      loaderStatus.textContent = bootMessages[msgIndex];
-
-      if (count % 10 === 0) SoundEngine.play("tick");
-
-      if (count >= targetCount) {
-        clearInterval(interval);
-        SoundEngine.play("boot");
-
-        setTimeout(() => {
-          loader.classList.add("hidden");
-          initMainAnimations();
-        }, 500);
-      }
-    }, stepTime);
-  }
-
-  setTimeout(runBootSequence, 300);
+  // Start the site immediately; no blocking boot screen or artificial progress sequence.
+  initMainAnimations();
 
   // ============================================
-  // MAIN ANIMATIONS (after loader)
+  // MAIN ANIMATIONS
   // ============================================
   function initMainAnimations() {
 
