@@ -30,13 +30,13 @@ export default async function handler(req, res) {
   if (!safeName || !safeEmail || !safeMessageText) {
     return res.status(400).json({ error: "All fields are required" });
   }
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(safeEmail)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(safeEmail)) {
     return res.status(400).json({ error: "Please provide a valid email address" });
   }
 
   const safeNameHtml = escapeHtml(safeName);
   const safeEmailHtml = escapeHtml(safeEmail);
-  const safeMessageHtml = escapeHtml(safeMessageText).replace(/\\n/g, "<br>");
+  const safeMessageHtml = escapeHtml(safeMessageText).replace(/\n/g, "<br>");
   const recipientEmail = process.env.CONTACT_EMAIL || "methembemkhize89@gmail.com";
 
   try {
