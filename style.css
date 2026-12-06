@@ -2135,3 +2135,122 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
 .projects-archive-wrap { display:flex; justify-content:center; margin:1.4rem auto 0; }
 .projects-archive-link { display:inline-flex; align-items:center; gap:.6rem; color:var(--color-muted); font-size:.76rem; letter-spacing:.04em; border-bottom:1px solid var(--border); padding:.45rem 0; transition:color .2s,border-color .2s; }
 .projects-archive-link:hover { color:var(--color-ink); border-color:var(--color-ink); }
+
+
+/* Case-study controls: visible by default on every device and interaction mode. */
+#projects .project-actions .btn-case-study {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:.65rem;
+  flex:1 1 auto;
+  min-width:0;
+  min-height:44px;
+  padding:.78rem 1rem;
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:none !important;
+  position:relative;
+  z-index:1;
+  border:1px solid rgba(247,247,245,.48) !important;
+  border-radius:2px !important;
+  background:rgba(247,247,245,.07) !important;
+  color:#F7F7F5 !important;
+  font:600 .68rem var(--body);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+#projects .project-actions .btn-case-study:hover,
+#projects .project-actions .btn-case-study:focus-visible,
+#projects .project-actions .btn-case-study.active {
+  background:#F7F7F5 !important;
+  border-color:#F7F7F5 !important;
+  color:#0B0B0B !important;
+}
+#projects .project-actions .btn-case-study i { font-size:.72rem; }
+#projects .project-actions .btn-case-study:focus-visible {
+  outline:2px solid #F7F7F5;
+  outline-offset:4px;
+}
+#projects .case-study-panel {
+  width:100%;
+  color:#F7F7F5;
+}
+#projects .case-study-panel.active {
+  max-height:none;
+  overflow:visible;
+}
+#projects .case-study-content {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1.2rem;
+}
+#projects .case-col h4 {
+  color:#F7F7F5;
+  font:600 .65rem var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin:0 0 .55rem;
+}
+#projects .case-col p {
+  color:rgba(247,247,245,.72);
+  font-size:.78rem;
+  line-height:1.8;
+  margin:0;
+}
+#projects .btn-read-more {
+  display:inline-flex;
+  align-items:center;
+  gap:.65rem;
+  margin-top:1.25rem;
+  padding:.7rem 0;
+  border:0;
+  border-bottom:1px solid rgba(247,247,245,.45);
+  background:transparent;
+  color:#F7F7F5;
+  font:600 .66rem var(--body);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+#projects .btn-read-more:hover { border-color:#F7F7F5; }
+.case-modal { z-index:10000; }
+.case-modal-content {
+  width:min(920px,calc(100% - 2rem));
+  max-height:min(88vh,900px);
+  overflow-y:auto;
+  padding:clamp(1.5rem,4vw,3.5rem);
+}
+.case-modal-tag {
+  display:block;
+  margin:0 0 1rem;
+  color:#777;
+  font:600 .65rem var(--mono);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.case-modal-title {
+  max-width:760px;
+  margin:0 0 2rem;
+  font:400 clamp(2.4rem,5vw,4.4rem)/.98 var(--display);
+  letter-spacing:-.035em;
+}
+.case-modal-body { max-width:760px; }
+.case-modal-body h3 {
+  margin:2rem 0 .7rem;
+  font:400 1.65rem/1.1 var(--display);
+}
+.case-modal-body p,.case-modal-body li {
+  color:#56565A;
+  font-size:.91rem;
+  line-height:1.85;
+}
+.case-modal-body ul { padding-left:1.2rem; margin:.7rem 0 1.3rem; }
+.case-modal-body li { padding:.18rem 0; }
+.case-modal-body strong { color:#0B0B0B; font-weight:700; }
+@media(max-width:768px) {
+  #projects .case-study-content { grid-template-columns:1fr; gap:1rem; }
+  #projects .project-actions .btn-case-study { min-height:44px; }
+  .case-modal-content { max-height:90vh; padding:1.4rem; }
+  .case-modal-title { font-size:2.6rem; }
+}
