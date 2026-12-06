@@ -1737,3 +1737,147 @@ footer a,footer p{color:rgba(243,240,233,.72)}
 .hero-robot-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.82) contrast(1.04)}
 .hero-video-frame::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,18,16,.04) 45%,rgba(15,18,16,.58) 100%);pointer-events:none}
 .hero-video-frame .portrait-caption{z-index:2}
+
+
+/* =========================================================
+   RESPONSIVE EDITORIAL LAYOUT — ALTERNATING LIGHT / DARK
+   ========================================================= */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);
+  align-items:center;
+  gap:clamp(2.5rem,6vw,6rem);
+  width:100%;
+}
+.hero-content{min-width:0}
+.hero-visual{
+  width:100%;
+  max-width:440px;
+  justify-self:end;
+  min-width:0;
+}
+.hero-video-frame{
+  width:100%;
+  aspect-ratio:4/5;
+  height:auto;
+  position:relative;
+  overflow:hidden;
+  background:#171916;
+}
+.hero-robot-video{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.hero-video-frame .portrait-caption{z-index:2}
+.hero-video-frame::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(15,18,16,.02) 45%,rgba(15,18,16,.62) 100%);
+  pointer-events:none;
+}
+
+/* Alternating dark sections: approach, services, work and capabilities */
+.dark-section{background:#171916!important;color:#f3f0e9}
+.dark-section .section-title,
+.dark-section h3,
+.dark-section h4,
+.dark-section .about-statement strong,
+.dark-section .skill-header h3,
+.dark-section .recognition-card h3{color:#f3f0e9}
+.dark-section .section-intro,
+.dark-section .about-statement p,
+.dark-section .about-aside-line p,
+.dark-section .service-card p,
+.dark-section .project-body p,
+.dark-section .recognition-card p,
+.dark-section .capability-stack p{color:rgba(243,240,233,.72)}
+.dark-section .section-tag{color:#c4a47d}
+.dark-section .about-aside,
+.dark-section .about-aside-line,
+.dark-section .capability-stack{border-color:rgba(243,240,233,.2)}
+.dark-section .service-card,
+.dark-section .skill-card,
+.dark-section .project-card,
+.dark-section .recognition-card,
+.dark-section .glass,
+.dark-section .exp-card{
+  background:#20231f;
+  border-color:rgba(243,240,233,.16);
+  color:#f3f0e9;
+  box-shadow:none;
+}
+.dark-section .service-card h3,
+.dark-section .project-body h3,
+.dark-section .project-title,
+.dark-section .skill-item span{color:#f3f0e9}
+.dark-section .service-tags span,
+.dark-section .project-tags span{
+  color:rgba(243,240,233,.78);
+  border-color:rgba(243,240,233,.2);
+  background:rgba(255,255,255,.035);
+}
+.dark-section .project-meta,
+.dark-section .project-actions a{color:rgba(243,240,233,.76)}
+.dark-section .project-card:hover,
+.dark-section .service-card:hover{border-color:rgba(196,164,125,.55)}
+.dark-section .skill-item{border-color:rgba(243,240,233,.16)}
+.dark-section .skill-item i,
+.dark-section .service-card>i{color:#c4a47d}
+
+/* Light sections retain the warm paper palette */
+#skills,#experience,#industries,#contact{background:#f3f0e9;color:#20231f}
+#skills .section-title,#experience .section-title,
+#industries .section-title,#contact .section-title{color:#20231f}
+
+/* Black footer */
+.site-footer{background:#111310!important;color:#f3f0e9;padding:3.2rem 3rem 2.2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:1rem 2rem;align-items:center}
+.footer-brand{font-family:var(--display);font-size:1.8rem;color:#f3f0e9;letter-spacing:-.03em}
+.footer-brand span{color:#c4a47d}
+.footer-note,.footer-copy{color:rgba(243,240,233,.58);font-size:.72rem;letter-spacing:.04em}
+.footer-links{display:flex;gap:1.4rem;justify-content:flex-end}
+.footer-links a{color:rgba(243,240,233,.8);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.footer-links a:hover{color:#c4a47d}
+.footer-copy{grid-column:1/-1;border-top:1px solid rgba(243,240,233,.15);padding-top:1.25rem;margin-top:.6rem}
+
+/* Hamburger and full-screen mobile navigation */
+@media(max-width:900px){
+  .nav{z-index:101}
+  .nav-links{display:none!important}
+  .nav-toggle{display:flex!important;position:relative;z-index:102;flex:0 0 44px}
+  .nav-toggle span{background:#20231f}
+  .mobile-nav{z-index:100;overflow-y:auto;padding:6rem 1rem 2rem}
+  .mobile-nav ul{width:min(100%,420px);padding:1rem}
+  .mobile-nav li{margin:1rem 0}
+  .mobile-link{display:inline-block;padding:.35rem .5rem;font-size:clamp(1.2rem,5vw,1.7rem)}
+}
+@media(max-width:768px){
+  .hero{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    min-height:0;
+    padding:7.5rem 1.5rem 4rem;
+    gap:2.2rem;
+  }
+  .hero-content{width:100%;max-width:100%}
+  .hero-visual{width:min(100%,430px);max-width:430px;justify-self:auto;align-self:center}
+  .hero-video-frame{aspect-ratio:16/10}
+  .hero-robot-video{object-position:center 42%}
+  .footer-inner{grid-template-columns:1fr;gap:.9rem}
+  .footer-links{justify-content:flex-start;flex-wrap:wrap}
+  .footer-copy{grid-column:auto}
+  .site-footer{padding:2.6rem 1.5rem 1.8rem}
+}
+@media(max-width:480px){
+  .hero{padding-left:1.2rem;padding-right:1.2rem}
+  .hero-video-frame{aspect-ratio:16/10}
+  .hero-recognition{max-width:100%}
+  .mobile-nav li{margin:.8rem 0}
+  .footer-links{gap:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-robot-video{animation:none}
+}
