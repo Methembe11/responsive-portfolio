@@ -1052,6 +1052,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Every project gets a consistent route from its inline summary to the full case study.
+  document.querySelectorAll("#projects .project-card").forEach(card => {
+    const panel = card.querySelector(".case-study-panel");
+    if (!panel || panel.querySelector(".btn-read-more")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn-read-more";
+    button.innerHTML = 'Read Full Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i>';
+    button.addEventListener("click", () => openCaseModal(card.getAttribute("data-case")));
+    panel.appendChild(button);
+  });
+
   if (modalClose) modalClose.addEventListener("click", closeCaseModal);
   if (modalBackdrop) modalBackdrop.addEventListener("click", closeCaseModal);
 
