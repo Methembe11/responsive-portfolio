@@ -531,48 +531,45 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================
   const contactForm = document.getElementById("contactForm");
   if (contactForm) {
+    const status = document.getElementById("formStatus");
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       SoundEngine.play("click");
 
       const btn = contactForm.querySelector('button[type="submit"]');
+      if (!btn || btn.disabled) return;
       const originalText = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin"></i>';
+      btn.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
+      if (status) status.textContent = "Sending your message securely…";
 
-      const formData = new FormData(contactForm);
-      const data = Object.fromEntries(formData);
-
+      const data = Object.fromEntries(new FormData(contactForm));
       try {
         const res = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
         });
-
-        const result = await res.json();
-
-        if (res.ok && result.success) {
-          contactForm.reset();
-          btn.innerHTML = '<span>Message Sent!</span><i class="fas fa-check"></i>';
-          btn.classList.add("btn-success");
-          setTimeout(() => {
-            btn.innerHTML = originalText;
-            btn.classList.remove("btn-success");
-            btn.disabled = false;
-          }, 3000);
-        } else {
-          throw new Error(result.error || "Something went wrong");
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.success) {
+          throw new Error(result.error || "Your message could not be sent. Please try again.");
         }
+
+        contactForm.reset();
+        btn.innerHTML = '<span>Message Sent</span><i class="fas fa-check" aria-hidden="true"></i>';
+        btn.classList.add("btn-success");
+        if (status) status.textContent = "Thank you — your message has been sent.";
       } catch (err) {
-        btn.innerHTML = '<span>Failed to send — try again</span><i class="fas fa-exclamation-triangle"></i>';
+        btn.innerHTML = '<span>Try Again</span><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>';
         btn.classList.add("btn-error");
-        console.error("Form error:", err);
-        setTimeout(() => {
+        if (status) status.textContent = err.message || "Something went wrong. Please email me directly.";
+        console.error("Portfolio contact form:", err);
+      } finally {
+        window.setTimeout(() => {
           btn.innerHTML = originalText;
-          btn.classList.remove("btn-error");
+          btn.classList.remove("btn-success", "btn-error");
           btn.disabled = false;
-        }, 4000);
+        }, 3500);
       }
     });
   }
