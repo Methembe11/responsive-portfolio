@@ -3,30 +3,17 @@
    ============================================ */
 
 :root {
-  --color-black:#000000;
-  --color-paper:#F7F7F5;
-  --color-ink:#0B0B0B;
-  --color-muted:#56565A;
-  --color-blue-black:#081016;
-  --color-stone:#EDEDEA;
-  --accent:#0B0B0B;
-  --accent-hover:#56565A;
-  --accent-soft:rgba(8,16,22,.07);
-  --secondary:#56565A;
-  --base:#F7F7F5;
-  --surface:#EDEDEA;
-  --surface-elevated:#FFFFFF;
-  --ink:#0B0B0B;
-  --muted:#56565A;
-  --border:rgba(11,11,11,.14);
-  --border-hover:rgba(11,11,11,.34);
+  --color-black:#000000; --color-paper:#F7F7F5; --color-ink:#0B0B0B;
+  --color-muted:#56565A; --color-blue-black:#081016; --color-stone:#EDEDEA;
+  --accent:#0B0B0B; --accent-hover:#56565A; --accent-soft:rgba(8,16,22,.07);
+  --secondary:#56565A; --base:#F7F7F5; --surface:#EDEDEA; --surface-elevated:#FFFFFF;
+  --ink:#0B0B0B; --muted:#56565A; --border:rgba(11,11,11,.14); --border-hover:rgba(11,11,11,.34);
   --display:"Times New Roman",Georgia,serif;
   --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --label:"Big Shoulders Display","Arial Narrow",sans-serif;
   --condensed:"Roboto Condensed","Arial Narrow",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-  --shadow-sm:0 3px 12px rgba(0,0,0,.035);
-  --shadow-md:0 12px 34px rgba(0,0,0,.07);
+  --shadow-sm:0 3px 12px rgba(0,0,0,.035); --shadow-md:0 12px 34px rgba(0,0,0,.07);
   --shadow-lg:0 24px 65px rgba(0,0,0,.11);
 }
 
@@ -1372,33 +1359,7 @@ body.touch-device .btn { cursor: auto; }
 /* =========================================================
    PREMIUM INDEPENDENT PRACTICE — EDITORIAL DESIGN OVERRIDES
    ========================================================= */
-:root {
-  --color-black:#000000;
-  --color-paper:#F7F7F5;
-  --color-ink:#0B0B0B;
-  --color-muted:#56565A;
-  --color-blue-black:#081016;
-  --color-stone:#EDEDEA;
-  --accent:#0B0B0B;
-  --accent-hover:#56565A;
-  --accent-soft:rgba(8,16,22,.07);
-  --secondary:#56565A;
-  --base:#F7F7F5;
-  --surface:#EDEDEA;
-  --surface-elevated:#FFFFFF;
-  --ink:#0B0B0B;
-  --muted:#56565A;
-  --border:rgba(11,11,11,.14);
-  --border-hover:rgba(11,11,11,.34);
-  --display:"Times New Roman",Georgia,serif;
-  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --label:"Big Shoulders Display","Arial Narrow",sans-serif;
-  --condensed:"Roboto Condensed","Arial Narrow",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-  --shadow-sm:0 3px 12px rgba(0,0,0,.035);
-  --shadow-md:0 12px 34px rgba(0,0,0,.07);
-  --shadow-lg:0 24px 65px rgba(0,0,0,.11);
-}
+
 html { background: var(--base); }
 body { background: var(--base); color: var(--ink); }
 ::selection { background: #D8C6AC; color: #20241F; }
@@ -1556,33 +1517,7 @@ footer a,footer p { color:rgba(244,241,235,.72); }
 /* -------------------------------------------------------
    EDITORIAL REFINEMENT — keep the original interaction layer
    ------------------------------------------------------- */
-:root {
-  --color-black:#000000;
-  --color-paper:#F7F7F5;
-  --color-ink:#0B0B0B;
-  --color-muted:#56565A;
-  --color-blue-black:#081016;
-  --color-stone:#EDEDEA;
-  --accent:#0B0B0B;
-  --accent-hover:#56565A;
-  --accent-soft:rgba(8,16,22,.07);
-  --secondary:#56565A;
-  --base:#F7F7F5;
-  --surface:#EDEDEA;
-  --surface-elevated:#FFFFFF;
-  --ink:#0B0B0B;
-  --muted:#56565A;
-  --border:rgba(11,11,11,.14);
-  --border-hover:rgba(11,11,11,.34);
-  --display:"Times New Roman",Georgia,serif;
-  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --label:"Big Shoulders Display","Arial Narrow",sans-serif;
-  --condensed:"Roboto Condensed","Arial Narrow",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-  --shadow-sm:0 3px 12px rgba(0,0,0,.035);
-  --shadow-md:0 12px 34px rgba(0,0,0,.07);
-  --shadow-lg:0 24px 65px rgba(0,0,0,.11);
-}
+
 html{background:var(--base)}
 body{background:var(--base);color:var(--ink)}
 /* Retain the signature details, but keep them atmospheric. */
@@ -1918,33 +1853,7 @@ footer a,footer p{color:rgba(243,240,233,.72)}
    METHEMBE — EDITORIAL DIGITAL STUDIO
    Palette and typography system, December 2026
    ========================================================= */
-:root {
-  --color-black:#000000;
-  --color-paper:#F7F7F5;
-  --color-ink:#0B0B0B;
-  --color-muted:#56565A;
-  --color-blue-black:#081016;
-  --color-stone:#EDEDEA;
-  --accent:#0B0B0B;
-  --accent-hover:#56565A;
-  --accent-soft:rgba(8,16,22,.07);
-  --secondary:#56565A;
-  --base:#F7F7F5;
-  --surface:#EDEDEA;
-  --surface-elevated:#FFFFFF;
-  --ink:#0B0B0B;
-  --muted:#56565A;
-  --border:rgba(11,11,11,.14);
-  --border-hover:rgba(11,11,11,.34);
-  --display:"Times New Roman",Georgia,serif;
-  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --label:"Big Shoulders Display","Arial Narrow",sans-serif;
-  --condensed:"Roboto Condensed","Arial Narrow",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-  --shadow-sm:0 3px 12px rgba(0,0,0,.035);
-  --shadow-md:0 12px 34px rgba(0,0,0,.07);
-  --shadow-lg:0 24px 65px rgba(0,0,0,.11);
-}
+
 html, body { background:var(--color-paper); color:var(--color-ink); }
 body { font-family:var(--body); line-height:1.65; }
 ::selection { background:var(--color-ink); color:var(--color-paper); }
@@ -2153,7 +2062,7 @@ main,.nav,footer,.scroll-progress { position:relative; z-index:2; }
 
 
 /* Final portfolio polish — coherent monochrome editorial system */
-:root { color-scheme: light; }
+
 body { background:var(--color-paper); color:var(--color-ink); }
 ::selection { background:#0B0B0B; color:#F7F7F5; }
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible {
