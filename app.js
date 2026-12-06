@@ -578,20 +578,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ============================================
-  // CASE STUDY TOGGLE
-  // ============================================
-  document.querySelectorAll(".btn-case-study").forEach(btn => {
-    btn.addEventListener("click", () => {
-      SoundEngine.play("click");
-      const panel = btn.closest(".project-body").querySelector(".case-study-panel");
-      if (panel) {
-        btn.classList.toggle("active");
-        panel.classList.toggle("active");
-      }
-    });
-  });
-
-  // ============================================
   // CASE STUDY MODAL
   // ============================================
   const caseStudies = {
