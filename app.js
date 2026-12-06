@@ -1067,3 +1067,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+// Project category filters
+(function(){const buttons=[...document.querySelectorAll('.project-filter')];const cards=[...document.querySelectorAll('.project-card')];if(!buttons.length)return;buttons.forEach(button=>button.addEventListener('click',()=>{const filter=button.dataset.filter;buttons.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});cards.forEach(card=>{const category=card.dataset.category||'websites';card.hidden=filter!=='all'&&category!==filter;});}));})();
