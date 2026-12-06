@@ -2089,3 +2089,30 @@ main,.nav,footer,.scroll-progress { position:relative; z-index:2; }
   html { scroll-behavior:auto; }
   *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
 }
+
+
+/* Project discovery controls */
+.project-filters{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:1.8rem 0 .85rem;padding:0 0 1rem;border:0}
+.project-filter{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.62rem .95rem;border:1px solid rgba(247,247,245,.24);border-radius:3px;background:rgba(247,247,245,.045);color:rgba(247,247,245,.76);font-family:var(--body);font-size:.75rem;font-weight:600;letter-spacing:.015em;text-transform:none;white-space:nowrap;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.project-filter:hover{border-color:rgba(247,247,245,.65);color:#fff;background:rgba(247,247,245,.1);transform:translateY(-1px)}
+.project-filter.active{background:var(--color-paper);border-color:var(--color-paper);color:var(--color-ink);box-shadow:0 3px 12px rgba(0,0,0,.14)}
+.project-filter:focus-visible,.projects-more-btn:focus-visible,.project-github-link:focus-visible,.btn-case-study:focus-visible{outline:2px solid var(--color-paper);outline-offset:3px}
+.projects-note{color:rgba(247,247,245,.65);font-size:.85rem;max-width:680px;line-height:1.7;margin:.2rem 0 1.7rem}
+.projects-count{color:rgba(247,247,245,.58);font:.62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:1.35rem 0 .85rem}
+.projects-more-wrap{display:flex;flex-direction:column;align-items:center;margin:2rem auto 0}
+.projects-more-btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-width:190px;padding:.9rem 1.25rem;border:1px solid rgba(247,247,245,.45);border-radius:2px;background:transparent;color:var(--color-paper);font:600 .72rem var(--body);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.projects-more-btn:hover{background:var(--color-paper);color:var(--color-ink);border-color:var(--color-paper);transform:translateY(-2px)}
+.project-card[hidden]{display:none!important}
+.project-github-link{flex:0 0 42px;width:42px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(247,247,245,.34);background:transparent;color:var(--color-paper);font-size:1.08rem;text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.project-github-link:hover{background:var(--color-paper);color:var(--color-ink);border-color:var(--color-paper)}
+.dark-section .project-actions .project-github-link{color:var(--color-paper)}
+.dark-section .project-actions .project-github-link:hover{color:var(--color-ink)}
+.project-actions .btn-case-study{flex:1;justify-content:center;min-height:40px;color:var(--color-paper);border-color:rgba(247,247,245,.35);background:transparent}
+.project-actions .btn-case-study:hover,.project-actions .btn-case-study.active{background:rgba(247,247,245,.12);border-color:rgba(247,247,245,.7);color:var(--color-paper)}
+.project-actions .btn-case-study i{transition:transform .2s ease}
+.project-actions .btn-case-study.active i{transform:rotate(180deg)}
+.case-study-panel{display:none}
+.case-study-panel.active{display:block;animation:projectPanelIn .25s ease both}
+@keyframes projectPanelIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.project-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.5rem;padding:.15rem .1rem .8rem;margin-top:1.4rem;scrollbar-width:thin}.project-filter{flex:0 0 auto;min-height:38px;padding:.55rem .8rem;font-size:.72rem}.project-actions{align-items:stretch;flex-wrap:wrap}.project-actions .btn-project-primary,.project-actions .btn-case-study{flex:1 1 calc(50% - .5rem)}.project-actions .project-github-link{flex:0 0 42px}}
+@media(prefers-reduced-motion:reduce){.project-filter,.projects-more-btn,.project-github-link{transition:none}}
