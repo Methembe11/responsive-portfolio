@@ -1015,8 +1015,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalBackdrop = modal ? modal.querySelector(".case-modal-backdrop") : null;
 
   function openCaseModal(key) {
-    const study = caseStudies[key];
-    if (!study || !modal) return;
+    if (!modal) return;
+    const card = document.querySelector(`#projects [data-case="${key}"]`);
+    const savedStudy = caseStudies[key];
+    const panel = card ? card.querySelector(".case-study-panel") : null;
+    const title = card ? card.querySelector("h3")?.textContent?.trim() : "";
+    const category = card ? card.querySelector(".project-category")?.textContent?.trim() : "Project";
+    const study = savedStudy || (card ? {
+      tag: category || "Selected work",
+      title: title || "Project case study",
+      body: panel?.innerHTML || "<p>Project details will be added here.</p>"
+    } : null);
+    if (!study) return;
     modalTag.textContent = study.tag;
     modalTitle.textContent = study.title;
     modalBody.innerHTML = study.body;
