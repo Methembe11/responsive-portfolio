@@ -2202,3 +2202,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
   .case-modal-content { max-height:90vh; padding:1.4rem; }
   .case-modal-title { font-size:2.6rem; }
 }
+
+
+/* Critical content visibility: the page must remain readable even if animation scripts fail to load. */
+[data-animate] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  visibility: visible !important;
+}
