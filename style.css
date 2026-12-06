@@ -1715,3 +1715,12 @@ footer a,footer p{color:rgba(243,240,233,.72)}
  .floating-icon{animation:none!important}
  .project-image img{transition:none!important}
 }
+
+/* Five compact capability groups; maintain a balanced editorial grid. */
+.skills-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.skill-card{padding:1.15rem}
+.skill-header h3{font-size:1.3rem}
+.skill-item{padding:.48rem 0}
+@media(max-width:1100px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.skills-grid{grid-template-columns:1fr}}
