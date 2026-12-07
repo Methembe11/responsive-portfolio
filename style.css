@@ -3025,3 +3025,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
   .career-proof-card { grid-column:auto; }
   .career-card { padding:1.25rem; }
 }
+
+
+/* Keep the View More Projects control visible without requiring hover. */
+#projects .projects-more-wrap {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+#projects .projects-more-btn {
+  display: inline-flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+#projects .projects-more-btn:hover {
+  transform: translateY(-2px) !important;
+}
+@media (max-width: 768px) {
+  #projects .projects-more-btn {
+    display: inline-flex !important;
+    width: 100%;
+    min-height: 48px;
+  }
+}
