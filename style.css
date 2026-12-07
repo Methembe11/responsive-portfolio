@@ -2211,3 +2211,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
   clip-path: none !important;
   visibility: visible !important;
 }
+
+/* Enforce project progressive disclosure regardless of card layout declarations. */
+#projects .project-card.is-project-hidden,
+#projects .project-card[hidden],
+#projects .projects-more-btn.is-project-hidden,
+#projects .projects-more-btn[hidden]{display:none!important}

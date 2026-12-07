@@ -1167,67 +1167,60 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* Project filters + progressive project disclosure. */
-(function initProjectDisclosure(){
- const section=document.getElementById('projects');
- if(!section)return;
- const grid=section.querySelector('.projects-grid');
- const cards=Array.from(grid?.querySelectorAll('.project-card')||[]);
- const filters=Array.from(section.querySelectorAll('.project-filter'));
- const moreButton=section.querySelector('#projectsMore');
- const countLabel=section.querySelector('#projectsCount');
- if(!grid||!moreButton||!countLabel||!cards.length)return;
-
- const initialVisible=6;
- let activeFilter='all';
- let expanded=false;
-
- const getMatchingCards=()=>cards.filter(card=>{
-  const categories=(card.dataset.category||'websites').trim().split(/\s+/);
-  return activeFilter==='all'||categories.includes(activeFilter);
- });
-
- function render(){
-  const matching=getMatchingCards();
-  const visibleLimit=expanded?matching.length:initialVisible;
-  cards.forEach(card=>{
-   const index=matching.indexOf(card);
-   const shouldHide=index===-1||index>=visibleLimit;
-   card.hidden=shouldHide;
-   card.style.display=shouldHide?'none':'';
-   card.setAttribute('aria-hidden',String(shouldHide));
+(function(){
+ function init(){
+  const section=document.getElementById('projects');
+  if(!section||section.dataset.disclosureReady==='true')return;
+  const grid=section.querySelector('.projects-grid');
+  const cards=Array.from(grid?.querySelectorAll(':scope > .project-card')||[]);
+  const filters=Array.from(section.querySelectorAll('.project-filter'));
+  const moreButton=section.querySelector('#projectsMore');
+  const countLabel=section.querySelector('#projectsCount');
+  if(!grid||!moreButton||!countLabel||!cards.length)return;
+  section.dataset.disclosureReady='true';
+  const initialVisible=6;
+  let activeFilter='all';
+  let expanded=false;
+  function matchingCards(){
+   return cards.filter(card=>{
+    const categories=(card.dataset.category||'websites').trim().split(/\s+/);
+    return activeFilter==='all'||categories.includes(activeFilter);
+   });
+  }
+  function render(){
+   const matching=matchingCards();
+   const visibleLimit=expanded?matching.length:initialVisible;
+   cards.forEach(card=>{
+    const index=matching.indexOf(card);
+    const hide=index<0||index>=visibleLimit;
+    card.classList.toggle('is-project-hidden',hide);
+    card.hidden=hide;
+    card.setAttribute('aria-hidden',String(hide));
+   });
+   const hasMore=matching.length>initialVisible;
+   moreButton.classList.toggle('is-project-hidden',!hasMore);
+   moreButton.hidden=!hasMore;
+   moreButton.setAttribute('aria-expanded',String(expanded));
+   moreButton.setAttribute('aria-controls','projectsGrid');
+   moreButton.innerHTML=(expanded?'View fewer projects':'View more projects')+' <i class="fas '+(expanded?'fa-arrow-up':'fa-arrow-down')+'" aria-hidden="true"></i>';
+   countLabel.textContent=expanded?'Showing all '+matching.length+' projects':'Showing '+Math.min(matching.length,initialVisible)+' of '+matching.length+' projects';
+  }
+  grid.id='projectsGrid';
+  filters.forEach(button=>button.addEventListener('click',()=>{
+   activeFilter=button.dataset.filter||'all';expanded=false;
+   filters.forEach(item=>{
+    const selected=item===button;
+    item.classList.toggle('active',selected);
+    item.setAttribute('aria-pressed',String(selected));
+   });
+   render();
+  }));
+  moreButton.addEventListener('click',()=>{
+   expanded=!expanded;render();
+   if(!expanded)grid.scrollIntoView({behavior:'smooth',block:'start'});
   });
-
-  const hasMore=matching.length>initialVisible;
-  moreButton.hidden=!hasMore;
-  moreButton.style.display=hasMore?'inline-flex':'none';
-  moreButton.setAttribute('aria-expanded',String(expanded));
-  moreButton.setAttribute('aria-controls','projectsGrid');
-  moreButton.replaceChildren(document.createTextNode(expanded?'Show fewer projects':'View more projects'));
-  const icon=document.createElement('i');
-  icon.className=expanded?'fas fa-arrow-up':'fas fa-arrow-down';
-  icon.setAttribute('aria-hidden','true');
-  moreButton.append(' ',icon);
-  countLabel.textContent=expanded
-   ? 'Showing all '+matching.length+' projects'
-   : 'Showing '+Math.min(matching.length,initialVisible)+' of '+matching.length+' projects';
+  render();
  }
-
- grid.id='projectsGrid';
- filters.forEach(button=>button.addEventListener('click',()=>{
-  activeFilter=button.dataset.filter||'all';
-  expanded=false;
-  filters.forEach(item=>{
-   const selected=item===button;
-   item.classList.toggle('active',selected);
-   item.setAttribute('aria-pressed',String(selected));
-  });
-  render();
- }));
- moreButton.addEventListener('click',()=>{
-  expanded=!expanded;
-  render();
-  if(!expanded)grid.scrollIntoView({behavior:'smooth',block:'start'});
- });
- render();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
 })();
-
