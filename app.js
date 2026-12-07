@@ -1117,19 +1117,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Capture clicks at document level so buttons remain functional regardless of
   // nested icons, project filtering, or any other project-card event handlers.
-  document.addEventListener("click", event => {
-    const button = event.target instanceof Element
-      ? event.target.closest("#projects button.btn-case-study")
-      : null;
-    if (!button) return;
-    const card = button.closest(".project-card");
-    if (!card) return;
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-    openCaseModal(card.getAttribute("data-case"), card);
-  }, true);
-
   document.querySelectorAll("button.btn-read-more").forEach(btn => {
     btn.addEventListener("click", () => {
       const card = btn.closest(".project-card");
@@ -1163,63 +1150,69 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* Project filters + progressive project disclosure. */
-(function(){
- function init(){
-  const section=document.getElementById('projects');
-  if(!section||section.dataset.disclosureReady==='true')return;
-  const grid=section.querySelector('.projects-grid');
-  const cards=Array.from(grid?.querySelectorAll(':scope > .project-card')||[]);
-  const filters=Array.from(section.querySelectorAll('.project-filter'));
-  const moreButton=section.querySelector('#projectsMore');
-  const countLabel=section.querySelector('#projectsCount');
-  const emptyLabel=section.querySelector('#projectsEmpty');
-  if(!grid||!moreButton||!countLabel||!cards.length)return;
-  section.dataset.disclosureReady='true';
-  const initialVisible=6;
-  let activeFilter='all';
-  let expanded=false;
-  function matchingCards(){
-   return cards.filter(card=>{
-    const industries=(card.dataset.industry||'').trim().split(/\s+/).filter(Boolean);
-    return activeFilter==='all'||industries.includes(activeFilter);
-   });
+/* Project filters + progressive disclosure. Runs independently of the animation/modal code above. */
+(function () {
+  const section = document.getElementById("projects");
+  if (!section) return;
+
+  const grid = section.querySelector(".projects-grid");
+  const cards = Array.from(grid ? grid.querySelectorAll(".project-card") : []);
+  const filters = Array.from(section.querySelectorAll(".project-filter"));
+  const moreButton = section.querySelector("#projectsMore");
+  const countLabel = section.querySelector("#projectsCount");
+  const emptyLabel = section.querySelector("#projectsEmpty");
+  if (!grid || !cards.length || !moreButton || !countLabel) return;
+
+  const initialVisible = 6;
+  let activeFilter = "all";
+  let expanded = false;
+  grid.id = "projectsGrid";
+
+  function getMatchingCards() {
+    return cards.filter(card => {
+      const industries = (card.getAttribute("data-industry") || "").trim().split(/\\s+/).filter(Boolean);
+      return activeFilter === "all" || industries.includes(activeFilter);
+    });
   }
-  function render(){
-   const matching=matchingCards();
-   const visibleLimit=expanded?matching.length:initialVisible;
-   cards.forEach(card=>{
-    const index=matching.indexOf(card);
-    const hide=index<0||index>=visibleLimit;
-    card.classList.toggle('is-project-hidden',hide);
-    card.hidden=hide;
-    card.setAttribute('aria-hidden',String(hide));
-   });
-   const hasMore=matching.length>initialVisible;
-   if(emptyLabel)emptyLabel.hidden=matching.length!==0;
-   moreButton.classList.toggle('is-project-hidden',!hasMore);
-   moreButton.hidden=!hasMore;
-   moreButton.setAttribute('aria-expanded',String(expanded));
-   moreButton.setAttribute('aria-controls','projectsGrid');
-   moreButton.innerHTML=(expanded?'View fewer projects':'View more projects')+' <i class="fas '+(expanded?'fa-arrow-up':'fa-arrow-down')+'" aria-hidden="true"></i>';
-   countLabel.textContent=expanded?'Showing all '+matching.length+' projects':'Showing '+Math.min(matching.length,initialVisible)+' of '+matching.length+' projects';
+
+  function renderProjects() {
+    const matching = getMatchingCards();
+    const visibleCount = expanded ? matching.length : Math.min(initialVisible, matching.length);
+
+    cards.forEach(card => {
+      const index = matching.indexOf(card);
+      const hidden = index === -1 || index >= visibleCount;
+      card.hidden = hidden;
+      card.setAttribute("aria-hidden", String(hidden));
+    });
+
+    if (emptyLabel) emptyLabel.hidden = matching.length > 0;
+    moreButton.hidden = matching.length <= initialVisible;
+    moreButton.setAttribute("aria-expanded", String(expanded));
+    moreButton.setAttribute("aria-controls", "projectsGrid");
+    moreButton.textContent = expanded ? "View fewer projects ↑" : "View more projects ↓";
+    countLabel.textContent = expanded
+      ? "Showing all " + matching.length + " projects"
+      : "Showing " + visibleCount + " of " + matching.length + " projects";
   }
-  grid.id='projectsGrid';
-  filters.forEach(button=>button.addEventListener('click',()=>{
-   activeFilter=button.dataset.filter||'all';expanded=false;
-   filters.forEach(item=>{
-    const selected=item===button;
-    item.classList.toggle('active',selected);
-    item.setAttribute('aria-pressed',String(selected));
-   });
-   render();
-  }));
-  moreButton.addEventListener('click',()=>{
-   expanded=!expanded;render();
-   if(!expanded)grid.scrollIntoView({behavior:'smooth',block:'start'});
+
+  filters.forEach(button => {
+    button.addEventListener("click", () => {
+      activeFilter = button.getAttribute("data-filter") || "all";
+      expanded = false;
+      filters.forEach(item => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      renderProjects();
+    });
   });
-  render();
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
- else init();
+
+  moreButton.addEventListener("click", () => {
+    expanded = !expanded;
+    renderProjects();
+  });
+
+  renderProjects();
 })();
