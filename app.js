@@ -1,17 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  // Attach each Case Study button directly to the full authored case-study modal.
-  document.querySelectorAll("#projects .btn-case-study").forEach(button => {
-    button.type = "button";
-    button.addEventListener("click", event => {
-      event.preventDefault();
-      event.stopPropagation();
-      const card = button.closest(".project-card");
-      if (!card) return;
-      openCaseModal(card.getAttribute("data-case"));
-    });
-  });
-
+  // Case-study controls are bound through one delegated listener after the modal is initialized.
   // Touch device detection
   if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
     document.body.classList.add("touch-device");
@@ -1094,9 +1083,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalClose = document.getElementById("caseModalClose");
   const modalBackdrop = modal ? modal.querySelector(".case-modal-backdrop") : null;
 
-  function openCaseModal(key) {
-    if (!modal) return;
-    const card = document.querySelector(`#projects [data-case="${key}"]`);
+  function openCaseModal(key, sourceCard = null) {
+    if (!modal || !modalTag || !modalTitle || !modalBody) return;
+    const card = sourceCard || Array.from(document.querySelectorAll("#projects .project-card"))
+      .find(item => item.getAttribute("data-case") === key);
     const savedStudy = caseStudies[key];
     const panel = card ? card.querySelector(".case-study-panel") : null;
     const title = card ? card.querySelector("h3")?.textContent?.trim() : "";
@@ -1110,7 +1100,10 @@ document.addEventListener("DOMContentLoaded", () => {
     modalTag.textContent = study.tag;
     modalTitle.textContent = study.title;
     modalBody.innerHTML = study.body;
+    modal.setAttribute("aria-hidden", "false");
     modal.classList.add("active");
+    modal.style.opacity = "1";
+    modal.style.visibility = "visible";
     document.body.style.overflow = "hidden";
     SoundEngine.play("click");
   }
@@ -1118,9 +1111,27 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeCaseModal() {
     if (!modal) return;
     modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+    modal.style.opacity = "";
+    modal.style.visibility = "";
     document.body.style.overflow = "";
     SoundEngine.play("click");
   }
+
+  // Capture clicks at document level so buttons remain functional regardless of
+  // nested icons, project filtering, or any other project-card event handlers.
+  document.addEventListener("click", event => {
+    const button = event.target instanceof Element
+      ? event.target.closest("#projects .btn-case-study")
+      : null;
+    if (!button) return;
+    const card = button.closest(".project-card");
+    if (!card) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    openCaseModal(card.getAttribute("data-case"), card);
+  }, true);
 
   document.querySelectorAll(".btn-read-more").forEach(btn => {
     btn.addEventListener("click", () => {
