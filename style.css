@@ -3050,3 +3050,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
     min-height: 48px;
   }
 }
+
+
+/* Fix default contrast: the View More control sits on the dark projects section. */
+#projects .projects-more-wrap,
+#projects .projects-more-btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#projects .projects-more-btn {
+  display: inline-flex !important;
+  color: #F7F7F5 !important;
+  background: #0B0B0B !important;
+  border: 1px solid rgba(247,247,245,.75) !important;
+}
+#projects .projects-more-btn:hover,
+#projects .projects-more-btn:focus-visible {
+  color: #0B0B0B !important;
+  background: #F7F7F5 !important;
+  border-color: #F7F7F5 !important;
+}
