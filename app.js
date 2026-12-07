@@ -1167,30 +1167,66 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* Project filters + progressive project disclosure. */
-(function(){
- const section=document.querySelector('#projects');if(!section)return;
- const buttons=[...section.querySelectorAll('.project-filter')];
- const cards=[...section.querySelectorAll('.project-card')];
+(function initProjectDisclosure(){
+ const section=document.getElementById('projects');
+ if(!section)return;
+ const grid=section.querySelector('.projects-grid');
+ const cards=Array.from(grid?.querySelectorAll('.project-card')||[]);
+ const filters=Array.from(section.querySelectorAll('.project-filter'));
  const moreButton=section.querySelector('#projectsMore');
  const countLabel=section.querySelector('#projectsCount');
- const initialVisible=6;let activeFilter='all';let expanded=false;
- const matches=()=>cards.filter(card=>activeFilter==='all'||(card.dataset.category||'websites').split(/\s+/).includes(activeFilter));
+ if(!grid||!moreButton||!countLabel||!cards.length)return;
+
+ const initialVisible=6;
+ let activeFilter='all';
+ let expanded=false;
+
+ const getMatchingCards=()=>cards.filter(card=>{
+  const categories=(card.dataset.category||'websites').trim().split(/\s+/);
+  return activeFilter==='all'||categories.includes(activeFilter);
+ });
+
  function render(){
-  const visible=matches();cards.forEach(card=>card.hidden=true);
-  visible.forEach((card,index)=>card.hidden=!expanded&&index>=initialVisible);
-  moreButton.hidden=visible.length<=initialVisible;
+  const matching=getMatchingCards();
+  const visibleLimit=expanded?matching.length:initialVisible;
+  cards.forEach(card=>{
+   const index=matching.indexOf(card);
+   const shouldHide=index===-1||index>=visibleLimit;
+   card.hidden=shouldHide;
+   card.style.display=shouldHide?'none':'';
+   card.setAttribute('aria-hidden',String(shouldHide));
+  });
+
+  const hasMore=matching.length>initialVisible;
+  moreButton.hidden=!hasMore;
+  moreButton.style.display=hasMore?'inline-flex':'none';
   moreButton.setAttribute('aria-expanded',String(expanded));
-  moreButton.innerHTML=expanded?'Show fewer projects <i class="fas fa-arrow-up" aria-hidden="true"></i>':'View more projects <i class="fas fa-arrow-down" aria-hidden="true"></i>';
-  countLabel.textContent=expanded?'Showing all '+visible.length+' projects':'Showing '+Math.min(visible.length,initialVisible)+' of '+visible.length+' projects';
+  moreButton.setAttribute('aria-controls','projectsGrid');
+  moreButton.replaceChildren(document.createTextNode(expanded?'Show fewer projects':'View more projects'));
+  const icon=document.createElement('i');
+  icon.className=expanded?'fas fa-arrow-up':'fas fa-arrow-down';
+  icon.setAttribute('aria-hidden','true');
+  moreButton.append(' ',icon);
+  countLabel.textContent=expanded
+   ? 'Showing all '+matching.length+' projects'
+   : 'Showing '+Math.min(matching.length,initialVisible)+' of '+matching.length+' projects';
  }
- buttons.forEach(button=>button.addEventListener('click',()=>{
-  activeFilter=button.dataset.filter||'all';expanded=false;
-  buttons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});
+
+ grid.id='projectsGrid';
+ filters.forEach(button=>button.addEventListener('click',()=>{
+  activeFilter=button.dataset.filter||'all';
+  expanded=false;
+  filters.forEach(item=>{
+   const selected=item===button;
+   item.classList.toggle('active',selected);
+   item.setAttribute('aria-pressed',String(selected));
+  });
   render();
  }));
  moreButton.addEventListener('click',()=>{
-  expanded=!expanded;render();
-  if(!expanded)section.querySelector('.projects-grid').scrollIntoView({behavior:'smooth',block:'start'});
+  expanded=!expanded;
+  render();
+  if(!expanded)grid.scrollIntoView({behavior:'smooth',block:'start'});
  });
  render();
 })();
