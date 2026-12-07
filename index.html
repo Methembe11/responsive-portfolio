@@ -838,5 +838,56 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
   <script src="app.js"></script>
+  <script>
+    // PORTFOLIO_CASE_STUDY_FALLBACK
+    // Keep case-study buttons working even if another application script fails.
+    (() => {
+      const get = id => document.getElementById(id);
+      const modal = get("caseModal");
+      const title = get("caseModalTitle");
+      const tag = get("caseModalTag");
+      const body = get("caseModalBody");
+      const close = () => {
+        if (!modal) return;
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      };
+      const open = card => {
+        if (!modal || !title || !tag || !body || !card) return;
+        const heading = card.querySelector("h3");
+        const category = card.querySelector(".project-category");
+        const panel = card.querySelector(".case-study-panel");
+        title.textContent = heading ? heading.textContent.trim() : "Project case study";
+        tag.textContent = category ? category.textContent.trim() : "Selected work";
+        body.innerHTML = panel ? panel.innerHTML : "<p>Case study details coming soon.</p>";
+        body.querySelectorAll(".btn-read-more").forEach(button => button.remove());
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      };
+      document.addEventListener("click", event => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+        const caseButton = target.closest("#projects .btn-case-study");
+        if (caseButton) {
+          const card = caseButton.closest(".project-card");
+          if (!card) return;
+          event.preventDefault();
+          event.stopPropagation();
+          event.stopImmediatePropagation();
+          open(card);
+          return;
+        }
+        if (target.closest("#caseModalClose") || target.classList.contains("case-modal-backdrop")) {
+          event.preventDefault();
+          close();
+        }
+      }, true);
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && modal && modal.classList.contains("active")) close();
+      });
+    })();
+  </script>
 </body>
 </html>
