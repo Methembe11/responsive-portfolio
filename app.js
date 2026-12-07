@@ -1072,6 +1072,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p>Working beyond the browser interface and considering the separation of front-end and back-end responsibilities in a web application.</p>
       `
     }
+  };
 
   const modal = document.getElementById("caseModal");
   const modalTag = document.getElementById("caseModalTag");
