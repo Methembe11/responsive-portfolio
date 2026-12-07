@@ -1122,7 +1122,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // nested icons, project filtering, or any other project-card event handlers.
   document.addEventListener("click", event => {
     const button = event.target instanceof Element
-      ? event.target.closest("#projects .btn-case-study")
+      ? event.target.closest("#projects button.btn-case-study")
       : null;
     if (!button) return;
     const card = button.closest(".project-card");
@@ -1133,7 +1133,7 @@ document.addEventListener("DOMContentLoaded", () => {
     openCaseModal(card.getAttribute("data-case"), card);
   }, true);
 
-  document.querySelectorAll(".btn-read-more").forEach(btn => {
+  document.querySelectorAll("button.btn-read-more").forEach(btn => {
     btn.addEventListener("click", () => {
       const card = btn.closest(".project-card");
       if (card) {
@@ -1147,12 +1147,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("#projects .project-card").forEach(card => {
     const panel = card.querySelector(".case-study-panel");
     if (!panel || panel.querySelector(".btn-read-more")) return;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "btn-read-more";
-    button.innerHTML = 'Read Full Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i>';
-    button.addEventListener("click", () => openCaseModal(card.getAttribute("data-case")));
-    panel.appendChild(button);
+    const link = document.createElement("a");
+    link.className = "btn-read-more";
+    link.href = "/work/" + card.getAttribute("data-case") + "/";
+    link.innerHTML = 'Read Full Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i>';
+    panel.appendChild(link);
   });
 
   // Case-study clicks are handled by the early delegated listener above.
