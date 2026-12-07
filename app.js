@@ -1176,6 +1176,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const filters=Array.from(section.querySelectorAll('.project-filter'));
   const moreButton=section.querySelector('#projectsMore');
   const countLabel=section.querySelector('#projectsCount');
+  const emptyLabel=section.querySelector('#projectsEmpty');
   if(!grid||!moreButton||!countLabel||!cards.length)return;
   section.dataset.disclosureReady='true';
   const initialVisible=6;
@@ -1183,8 +1184,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let expanded=false;
   function matchingCards(){
    return cards.filter(card=>{
-    const categories=(card.dataset.category||'websites').trim().split(/\s+/);
-    return activeFilter==='all'||categories.includes(activeFilter);
+    const industries=(card.dataset.industry||'').trim().split(/\s+/).filter(Boolean);
+    return activeFilter==='all'||industries.includes(activeFilter);
    });
   }
   function render(){
@@ -1198,6 +1199,7 @@ document.addEventListener("DOMContentLoaded", () => {
     card.setAttribute('aria-hidden',String(hide));
    });
    const hasMore=matching.length>initialVisible;
+   if(emptyLabel)emptyLabel.hidden=matching.length!==0;
    moreButton.classList.toggle('is-project-hidden',!hasMore);
    moreButton.hidden=!hasMore;
    moreButton.setAttribute('aria-expanded',String(expanded));

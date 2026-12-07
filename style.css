@@ -2217,3 +2217,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
 #projects .project-card[hidden],
 #projects .projects-more-btn.is-project-hidden,
 #projects .projects-more-btn[hidden]{display:none!important}
+
+/* Industry filter layout and empty results state */
+#projects .project-filters{display:flex;flex-wrap:wrap;gap:.55rem;overflow:visible}
+#projects .project-filter{white-space:nowrap;cursor:pointer}
+#projects .projects-empty{margin:1.25rem 0;padding:1rem 1.1rem;border:1px solid var(--border);color:var(--muted);font-size:.85rem}
+#projects .projects-empty[hidden]{display:none!important}
