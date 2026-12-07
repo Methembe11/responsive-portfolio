@@ -1117,27 +1117,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Capture clicks at document level so buttons remain functional regardless of
   // nested icons, project filtering, or any other project-card event handlers.
-  document.querySelectorAll("button.btn-read-more").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const card = btn.closest(".project-card");
-      if (card) {
-        const key = card.getAttribute("data-case");
-        openCaseModal(key);
-      }
-    });
-  });
-
-  // Every project gets a consistent route from its inline summary to the full case study.
-  document.querySelectorAll("#projects .project-card").forEach(card => {
-    const panel = card.querySelector(".case-study-panel");
-    if (!panel || panel.querySelector(".btn-read-more")) return;
-    const link = document.createElement("a");
-    link.className = "btn-read-more";
-    link.href = "/work/" + card.getAttribute("data-case") + "/";
-    link.innerHTML = 'Read Full Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i>';
-    panel.appendChild(link);
-  });
-
   // Case-study clicks are handled by the early delegated listener above.
 
   if (modalClose) modalClose.addEventListener("click", closeCaseModal);
