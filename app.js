@@ -1,29 +1,16 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  // Bind case-study buttons before any optional scripts or animations run.
-  const projectsSection = document.getElementById("projects");
-  if (projectsSection) {
-    projectsSection.addEventListener("click", event => {
-      const button = event.target.closest(".btn-case-study");
-      if (!button || !projectsSection.contains(button)) return;
-
+  // Attach each Case Study button directly to the full authored case-study modal.
+  document.querySelectorAll("#projects .btn-case-study").forEach(button => {
+    button.type = "button";
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
       const card = button.closest(".project-card");
-      const modal = document.getElementById("caseModal");
-      const modalTag = document.getElementById("caseModalTag");
-      const modalTitle = document.getElementById("caseModalTitle");
-      const modalBody = document.getElementById("caseModalBody");
-      const panel = card && card.querySelector(".case-study-panel");
-      if (!card || !modal || !modalTag || !modalTitle || !modalBody) return;
-
-      modalTag.textContent = card.querySelector(".project-category")?.textContent?.trim() || "Selected work";
-      modalTitle.textContent = card.querySelector("h3")?.textContent?.trim() || "Project case study";
-      modalBody.innerHTML = panel ? panel.innerHTML : "<p>Case study details are being prepared.</p>";
-      modal.classList.add("active");
-      document.body.style.overflow = "hidden";
-      button.setAttribute("aria-haspopup", "dialog");
-      button.setAttribute("aria-expanded", "true");
+      if (!card) return;
+      openCaseModal(card.getAttribute("data-case"));
     });
-  }
+  });
 
   // Touch device detection
   if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
