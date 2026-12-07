@@ -1,11 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+  // Case-study controls are bound through one delegated listener after the modal is initialized.
   // Touch device detection
   if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
     document.body.classList.add("touch-device");
   }
 
-  gsap.registerPlugin(ScrollTrigger);
+  // Animation libraries are optional; their absence must never disable site interactions.
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
 
   // ============================================
   // SOUND ENGINE (Web Audio API)
@@ -178,61 +182,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ============================================
-  // BOOT SEQUENCE LOADER
-  // ============================================
-  const loader = document.getElementById("loader");
-  const loaderCounter = document.getElementById("loaderCounter");
-  const loaderBar = document.getElementById("loaderBar");
-  const loaderStatus = document.getElementById("loaderStatus");
-
-  const bootMessages = [
-    "initializing system...",
-    "loading modules...",
-    "configuring ui...",
-    "preparing assets...",
-    "setting up workspace...",
-    "calibrating interfaces...",
-    "syncing data...",
-    "rendering components...",
-    "optimizing layout...",
-    "system ready."
-  ];
-
-  let count = 0;
-  const targetCount = 99;
-  const totalDuration = 2400;
-  const stepTime = totalDuration / targetCount;
-
-  function runBootSequence() {
-    const interval = setInterval(() => {
-      count++;
-      if (count > targetCount) count = targetCount;
-
-      loaderCounter.textContent = count < 10 ? "0" + count : count;
-      loaderBar.style.width = count + "%";
-
-      const msgIndex = Math.floor((count / targetCount) * (bootMessages.length - 1));
-      loaderStatus.textContent = bootMessages[msgIndex];
-
-      if (count % 10 === 0) SoundEngine.play("tick");
-
-      if (count >= targetCount) {
-        clearInterval(interval);
-        SoundEngine.play("boot");
-
-        setTimeout(() => {
-          loader.classList.add("hidden");
-          initMainAnimations();
-        }, 500);
-      }
-    }, stepTime);
+  // Start animations when GSAP is available, without blocking core interactions if it fails.
+  try {
+    if (window.gsap) {
+      initMainAnimations();
+    }
+  } catch (error) {
+    console.warn("Portfolio animations could not initialise; core interactions remain available.", error);
   }
 
-  setTimeout(runBootSequence, 300);
-
   // ============================================
-  // MAIN ANIMATIONS (after loader)
+  // MAIN ANIMATIONS
   // ============================================
   function initMainAnimations() {
 
@@ -531,65 +491,48 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================
   const contactForm = document.getElementById("contactForm");
   if (contactForm) {
+    const status = document.getElementById("formStatus");
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       SoundEngine.play("click");
 
       const btn = contactForm.querySelector('button[type="submit"]');
+      if (!btn || btn.disabled) return;
       const originalText = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin"></i>';
+      btn.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
+      if (status) status.textContent = "Sending your message securely…";
 
-      const formData = new FormData(contactForm);
-      const data = Object.fromEntries(formData);
-
+      const data = Object.fromEntries(new FormData(contactForm));
       try {
         const res = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
         });
-
-        const result = await res.json();
-
-        if (res.ok && result.success) {
-          contactForm.reset();
-          btn.innerHTML = '<span>Message Sent!</span><i class="fas fa-check"></i>';
-          btn.classList.add("btn-success");
-          setTimeout(() => {
-            btn.innerHTML = originalText;
-            btn.classList.remove("btn-success");
-            btn.disabled = false;
-          }, 3000);
-        } else {
-          throw new Error(result.error || "Something went wrong");
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.success) {
+          throw new Error(result.error || "Your message could not be sent. Please try again.");
         }
+
+        contactForm.reset();
+        btn.innerHTML = '<span>Message Sent</span><i class="fas fa-check" aria-hidden="true"></i>';
+        btn.classList.add("btn-success");
+        if (status) status.textContent = "Thank you — your message has been sent.";
       } catch (err) {
-        btn.innerHTML = '<span>Failed to send — try again</span><i class="fas fa-exclamation-triangle"></i>';
+        btn.innerHTML = '<span>Try Again</span><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>';
         btn.classList.add("btn-error");
-        console.error("Form error:", err);
-        setTimeout(() => {
+        if (status) status.textContent = err.message || "Something went wrong. Please email me directly.";
+        console.error("Portfolio contact form:", err);
+      } finally {
+        window.setTimeout(() => {
           btn.innerHTML = originalText;
-          btn.classList.remove("btn-error");
+          btn.classList.remove("btn-success", "btn-error");
           btn.disabled = false;
-        }, 4000);
+        }, 3500);
       }
     });
   }
-
-  // ============================================
-  // CASE STUDY TOGGLE
-  // ============================================
-  document.querySelectorAll(".btn-case-study").forEach(btn => {
-    btn.addEventListener("click", () => {
-      SoundEngine.play("click");
-      const panel = btn.closest(".project-body").querySelector(".case-study-panel");
-      if (panel) {
-        btn.classList.toggle("active");
-        panel.classList.toggle("active");
-      }
-    });
-  });
 
   // ============================================
   // CASE STUDY MODAL
@@ -1021,6 +964,113 @@ document.addEventListener("DOMContentLoaded", () => {
         <h3>Result</h3>
         <p>VicFalls Televivi became a clean, accessible digital platform that successfully showcases community content, promotes local events, and provides an engaging user experience for residents and visitors alike.</p>
       `
+    },
+    "african-sun": {
+      tag: "Hospitality · Website Redesign",
+      title: "African Sun",
+      body: `
+        <p class="case-lead">A luxury-focused digital redesign exploring how a hospitality group can present its portfolio of properties through a more coherent, contemporary and guest-centred experience.</p>
+        <h3>Context & opportunity</h3>
+        <p>The project examines the digital experience across a multi-property hospitality brand. The opportunity is to make the portfolio easier to understand while giving each property enough room to communicate its own character, setting and experiences.</p>
+        <h3>Experience objectives</h3>
+        <ul><li>Establish a consistent visual language without making every property feel identical.</li><li>Improve the hierarchy between the group, individual hotels and guest experiences.</li><li>Make essential information easier to discover on desktop and mobile.</li><li>Use imagery, typography and spacing to communicate a more considered hospitality experience.</li></ul>
+        <h3>Design & implementation approach</h3>
+        <p>The redesign uses an editorial layout direction, restrained typography, generous whitespace and structured property cards. Navigation and page hierarchy are being refined around the way prospective guests explore destinations, accommodation and experiences.</p>
+        <p><strong>Technology:</strong> Next.js, JavaScript, CSS and a component-led responsive interface.</p>
+        <h3>Scope & status</h3>
+        <p>This is an independent redesign project. It demonstrates visual direction, interface architecture and front-end implementation; it should not be read as an official commissioned redesign or as evidence of changes to the live business.</p>
+        <h3>What this project demonstrates</h3>
+        <p>Translating a broad hospitality portfolio into a clear digital system, balancing brand consistency with property-level storytelling, and applying responsive front-end development to a content-rich experience.</p>
+      `
+    },
+    "elephant-hills": {
+      tag: "Hospitality · Website Concept",
+      title: "Elephant Hills Hotel",
+      body: `
+        <p class="case-lead">A multi-page hospitality website concept structured around the information guests need when considering a resort stay.</p>
+        <h3>Context & opportunity</h3>
+        <p>A resort experience spans more than rooms. Prospective guests may want to understand accommodation, dining, golf, leisure facilities, location and how to make an enquiry. The concept brings these parts into one coherent journey.</p>
+        <h3>Experience objectives</h3>
+        <ul><li>Present the property and its experiences with a clear information hierarchy.</li><li>Give accommodation, golf, dining and activities distinct content pathways.</li><li>Make enquiry actions and essential visitor information easy to locate.</li><li>Maintain a consistent experience across desktop, tablet and mobile.</li></ul>
+        <h3>Design & implementation approach</h3>
+        <p>The page structure is organised around guest intent, using dedicated content areas rather than forcing every offering into one long page. The interface uses responsive layouts and reusable components to keep navigation and presentation consistent.</p>
+        <p><strong>Technology:</strong> Next.js, React and CSS.</p>
+        <h3>Scope & status</h3>
+        <p>This is an independent website concept, not an official hotel commission. It is presented as a demonstration of hospitality information architecture, responsive interface design and front-end development.</p>
+        <h3>What this project demonstrates</h3>
+        <p>Breaking a complex hospitality offering into intuitive journeys and translating those journeys into a structured, multi-page digital experience.</p>
+      `
+    },
+    "africa-travel": {
+      tag: "Travel · Website Rebuild",
+      title: "Africa Travel",
+      body: `
+        <p class="case-lead">A responsive travel website rebuild focused on clearer content structure, destination discovery and a more consistent browsing experience.</p>
+        <h3>Context & opportunity</h3>
+        <p>Travel websites need to help visitors move naturally from broad inspiration to destinations, activities and practical trip information. A clear structure is especially important when the content spans multiple locations and experiences.</p>
+        <h3>Experience objectives</h3>
+        <ul><li>Improve the way destination and activity content is organised.</li><li>Create a consistent visual system across key page types.</li><li>Support intuitive navigation and mobile browsing.</li><li>Keep content presentation flexible as pages and destinations grow.</li></ul>
+        <h3>Implementation approach</h3>
+        <p>The rebuild uses a component-based front end and responsive CSS, with content sections organised to support scanning and exploration. Existing project assets are served from ImageKit rather than being bundled into the Git repository.</p>
+        <p><strong>Technology:</strong> Next.js, JavaScript, CSS and ImageKit-hosted media.</p>
+        <h3>Scope & status</h3>
+        <p>This case study describes the website rebuild and its implementation direction. It does not claim measured traffic, conversion or revenue improvements.</p>
+        <h3>What this project demonstrates</h3>
+        <p>Working with an asset-heavy travel experience, structuring destination content and separating media delivery from the application repository.</p>
+      `
+    },
+    "inyoni-safaris": {
+      tag: "Travel · Client Website Development",
+      title: "Inyoni Overland Safaris",
+      body: `
+        <p class="case-lead">Ongoing website development and content refinements for an overland safari operator, with an emphasis on extending the existing experience without disrupting established navigation.</p>
+        <h3>Context</h3>
+        <p>The work involves improving an existing business website while preserving its current page structure and navigation patterns. New content needs to fit naturally into the site rather than creating a disconnected experience.</p>
+        <h3>Delivery objectives</h3>
+        <ul><li>Add requested safari and activity information to the relevant pages.</li><li>Preserve existing navigation and dropdown behaviour.</li><li>Keep the presentation consistent with the current brand and site structure.</li><li>Ensure new content remains usable on smaller screens.</li></ul>
+        <h3>Implementation approach</h3>
+        <p>Updates are applied as additions and refinements to the existing Next.js/React experience. Project assets are managed separately through ImageKit, helping avoid unnecessary repository weight while retaining the site's existing media.</p>
+        <p><strong>Technology:</strong> Next.js, React, CSS and ImageKit.</p>
+        <h3>Scope & confidentiality</h3>
+        <p>This is client-facing work. The public case study intentionally focuses on the nature of the contribution and avoids publishing private operational details or claiming outcomes that have not been measured.</p>
+        <h3>What this project demonstrates</h3>
+        <p>Maintaining an existing production website, making controlled content changes, respecting established user journeys and managing a large media library.</p>
+      `
+    },
+    "ice-t-barbershop": {
+      tag: "Business · Website Concept",
+      title: "Ice-T Barbershop",
+      body: `
+        <p class="case-lead">A digital presence concept for a local barbershop, designed to make the business, its services and essential customer information easier to discover.</p>
+        <h3>Context & opportunity</h3>
+        <p>For a service business, a website should answer practical questions quickly: what the business offers, where it is, how customers can get in touch and what to expect from the service.</p>
+        <h3>Experience objectives</h3>
+        <ul><li>Give the business a clear and recognisable online presence.</li><li>Present services and key information in a straightforward structure.</li><li>Make contact and visit-related actions easy to find.</li><li>Deliver a mobile-first experience for customers browsing on their phones.</li></ul>
+        <h3>Design & implementation approach</h3>
+        <p>The concept uses a focused page hierarchy and a responsive interface, prioritising service discovery and direct customer action over unnecessary content.</p>
+        <p><strong>Technology:</strong> Next.js, React and CSS.</p>
+        <h3>Scope & status</h3>
+        <p>This is an independent concept and should not be interpreted as a commissioned or currently adopted business website.</p>
+        <h3>What this project demonstrates</h3>
+        <p>Applying product thinking to a local service business and turning its customer information needs into a concise digital experience.</p>
+      `
+    },
+    "found-com": {
+      tag: "Software · Web Application",
+      title: "Found.com",
+      body: `
+        <p class="case-lead">A web application project that extends beyond a static interface into separate front-end and back-end implementation.</p>
+        <h3>Project scope</h3>
+        <p>Found.com is represented as an application project with a distinct backend codebase. The work demonstrates experience working across the client-facing interface and server-side parts of a software project.</p>
+        <h3>Engineering considerations</h3>
+        <ul><li>Keep the interface and server responsibilities clearly separated.</li><li>Structure application code so the front end can communicate with backend functionality.</li><li>Consider data handling and the boundaries between user interface and server logic.</li><li>Maintain a codebase that can be inspected and extended as requirements become clearer.</li></ul>
+        <h3>Technical scope</h3>
+        <p><strong>Technology:</strong> JavaScript and Node.js. The repository includes separate backend implementation; further framework, database and feature details are not asserted here without verified project documentation.</p>
+        <h3>Scope & status</h3>
+        <p>This case study is intentionally limited to the implementation details currently confirmed. It does not claim production adoption, user volumes or business outcomes.</p>
+        <h3>What this project demonstrates</h3>
+        <p>Working beyond the browser interface and considering the separation of front-end and back-end responsibilities in a web application.</p>
+      `
     }
   };
 
@@ -1031,13 +1081,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalClose = document.getElementById("caseModalClose");
   const modalBackdrop = modal ? modal.querySelector(".case-modal-backdrop") : null;
 
-  function openCaseModal(key) {
-    const study = caseStudies[key];
-    if (!study || !modal) return;
+  function openCaseModal(key, sourceCard = null) {
+    if (!modal || !modalTag || !modalTitle || !modalBody) return;
+    const card = sourceCard || Array.from(document.querySelectorAll("#projects .project-card"))
+      .find(item => item.getAttribute("data-case") === key);
+    const savedStudy = caseStudies[key];
+    const panel = card ? card.querySelector(".case-study-panel") : null;
+    const title = card ? card.querySelector("h3")?.textContent?.trim() : "";
+    const category = card ? card.querySelector(".project-category")?.textContent?.trim() : "Project";
+    const study = savedStudy || (card ? {
+      tag: category || "Selected work",
+      title: title || "Project case study",
+      body: panel?.innerHTML || "<p>Project details will be added here.</p>"
+    } : null);
+    if (!study) return;
     modalTag.textContent = study.tag;
     modalTitle.textContent = study.title;
     modalBody.innerHTML = study.body;
+    modal.setAttribute("aria-hidden", "false");
     modal.classList.add("active");
+    modal.style.opacity = "1";
+    modal.style.visibility = "visible";
     document.body.style.overflow = "hidden";
     SoundEngine.play("click");
   }
@@ -1045,19 +1109,16 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeCaseModal() {
     if (!modal) return;
     modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+    modal.style.opacity = "";
+    modal.style.visibility = "";
     document.body.style.overflow = "";
     SoundEngine.play("click");
   }
 
-  document.querySelectorAll(".btn-read-more").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const card = btn.closest(".project-card");
-      if (card) {
-        const key = card.getAttribute("data-case");
-        openCaseModal(key);
-      }
-    });
-  });
+  // Capture clicks at document level so buttons remain functional regardless of
+  // nested icons, project filtering, or any other project-card event handlers.
+  // Case-study clicks are handled by the early delegated listener above.
 
   if (modalClose) modalClose.addEventListener("click", closeCaseModal);
   if (modalBackdrop) modalBackdrop.addEventListener("click", closeCaseModal);
@@ -1067,3 +1128,71 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+
+/* Project filters + progressive disclosure. Runs independently of the animation/modal code above. */
+(function () {
+  const section = document.getElementById("projects");
+  if (!section) return;
+
+  const grid = section.querySelector(".projects-grid");
+  const cards = Array.from(grid ? grid.querySelectorAll(".project-card") : []);
+  const filters = Array.from(section.querySelectorAll(".project-filter"));
+  const moreButton = section.querySelector("#projectsMore");
+  const countLabel = section.querySelector("#projectsCount");
+  const emptyLabel = section.querySelector("#projectsEmpty");
+  if (!grid || !cards.length || !moreButton || !countLabel) return;
+
+  const initialVisible = 6;
+  let activeFilter = "all";
+  let expanded = false;
+  grid.id = "projectsGrid";
+
+  function getMatchingCards() {
+    return cards.filter(card => {
+      const industries = (card.getAttribute("data-industry") || "").trim().split(/\s+/).filter(Boolean);
+      return activeFilter === "all" || industries.includes(activeFilter);
+    });
+  }
+
+  function renderProjects() {
+    const matching = getMatchingCards();
+    const visibleCount = expanded ? matching.length : Math.min(initialVisible, matching.length);
+
+    cards.forEach(card => {
+      const index = matching.indexOf(card);
+      const hidden = index === -1 || index >= visibleCount;
+      card.hidden = hidden;
+      card.setAttribute("aria-hidden", String(hidden));
+    });
+
+    if (emptyLabel) emptyLabel.hidden = matching.length > 0;
+    moreButton.hidden = matching.length <= initialVisible;
+    moreButton.setAttribute("aria-expanded", String(expanded));
+    moreButton.setAttribute("aria-controls", "projectsGrid");
+    moreButton.textContent = expanded ? "View fewer projects ↑" : "View more projects ↓";
+    countLabel.textContent = expanded
+      ? "Showing all " + matching.length + " projects"
+      : "Showing " + visibleCount + " of " + matching.length + " projects";
+  }
+
+  filters.forEach(button => {
+    button.addEventListener("click", () => {
+      activeFilter = button.getAttribute("data-filter") || "all";
+      expanded = false;
+      filters.forEach(item => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      renderProjects();
+    });
+  });
+
+  moreButton.addEventListener("click", () => {
+    expanded = !expanded;
+    renderProjects();
+  });
+
+  renderProjects();
+})();

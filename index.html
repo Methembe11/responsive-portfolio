@@ -3,23 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Methembe — Software Developer & Digital Product Builder</title>
-  <meta name="description" content="Methembe Mkhize — Software Developer building responsive web experiences, digital products, and brand platforms.">
-  <meta property="og:title" content="Methembe — Software Developer & Digital Product Builder">
-  <meta property="og:description" content="Building responsive web experiences, digital products, and brand platforms with code, design, and strategy.">
+  <title>Methembe Mkhize — Independent Software Developer & Digital Solutions Partner</title>
+  <meta name="description" content="Methembe Mkhize develops digital and technology solutions for organisations, combining software engineering, product design, UI/UX, digital strategy, AI integration and practical IT expertise.">
+  <meta property="og:title" content="Methembe Mkhize — Software Developer & Digital Solutions">
+  <meta property="og:description" content="Software development, UI/UX design, digital marketing, IT solutions and AI integration for ambitious organisations.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://methembe.dev">
-  <meta property="og:image" content="images/mkhize%20profile%20pic.jpeg">
+  <meta property="og:url" content="https://methembe-portfolio.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Methembe — Software Developer & Digital Product Builder">
-  <meta name="twitter:description" content="Building responsive web experiences, digital products, and brand platforms with code, design, and strategy.">
-  <meta name="twitter:image" content="images/mkhize%20profile%20pic.jpeg">
-  <link rel="icon" type="image/jpeg" href="images/mkhize%20profile%20pic.jpeg">
+  <meta name="twitter:title" content="Methembe Mkhize — Software Developer & Digital Solutions">
+  <meta name="twitter:description" content="Digital and technology solutions that help organisations modernise operations, strengthen customer experiences and create new opportunities.">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Roboto+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://methembe-portfolio.vercel.app/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta property="og:locale" content="en_US">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Methembe Mkhize",
+    "url": "https://methembe-portfolio.vercel.app/",
+    "jobTitle": "Software Developer",
+    "description": "Software developer building digital products, web applications and technology solutions, with experience in UI/UX, APIs, PostgreSQL and practical IT support.",
+    "email": "mailto:methembemkhize89@gmail.com",
+    "sameAs": ["https://github.com/Methembe11"],
+    "knowsAbout": ["Software Development", "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "REST APIs", "UI/UX Design", "IT Support", "AI Integration"]
+  }
+  </script>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/jpeg" href="images/mkhize%20profile%20pic.jpeg">
 </head>
 <body>
 
@@ -29,31 +44,6 @@
   <!-- CUSTOM CURSOR -->
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
-
-  <!-- BOOT LOADER -->
-  <div class="loader" id="loader">
-    <div class="loader-corner tl"></div>
-    <div class="loader-corner tr"></div>
-    <div class="loader-corner bl"></div>
-    <div class="loader-corner br"></div>
-    <span class="loader-label tl-label">SYS.INIT</span>
-    <span class="loader-label tr-label">v2.0</span>
-    <span class="loader-label bl-label">LOADING...</span>
-    <span class="loader-label br-label">PLEASE WAIT</span>
-    <div class="loader-center">
-      <div class="loader-brackets">
-        <div class="bracket tl-bracket"></div>
-        <div class="bracket tr-bracket"></div>
-        <div class="bracket bl-bracket"></div>
-        <div class="bracket br-bracket"></div>
-      </div>
-      <span class="loader-counter" id="loaderCounter">00</span>
-    </div>
-    <div class="loader-bar-wrap">
-      <div class="loader-bar" id="loaderBar"></div>
-    </div>
-    <p class="loader-status" id="loaderStatus">setting up...</p>
-  </div>
 
   <!-- BACKGROUND -->
   <div class="bg-3d" id="bg3d">
@@ -76,10 +66,11 @@
       <ul class="nav-links">
         <li><a href="#home" class="nav-link active">Home</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#career" class="nav-link">Experience</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#experience" class="nav-link">IT & AI</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#journey" class="nav-link">Journey</a></li>
+        <li><a href="#industries" class="nav-link">Industries</a></li><li><a href="#journey" class="nav-link">Capabilities</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
@@ -93,10 +84,11 @@
     <ul>
       <li><a href="#home" class="mobile-link">Home</a></li>
       <li><a href="#about" class="mobile-link">About</a></li>
-      <li><a href="#skills" class="mobile-link">Skills</a></li>
-      <li><a href="#experience" class="mobile-link">Experience</a></li>
+      <li><a href="#career" class="mobile-link">Experience</a></li>
+      <li><a href="#services" class="mobile-link">Services</a></li>
+      <li><a href="#experience" class="mobile-link">IT & AI</a></li>
       <li><a href="#projects" class="mobile-link">Projects</a></li>
-      <li><a href="#journey" class="mobile-link">Journey</a></li>
+      <li><a href="#industries" class="mobile-link">Industries</a></li><li><a href="#journey" class="mobile-link">Capabilities</a></li>
       <li><a href="#contact" class="mobile-link">Contact</a></li>
     </ul>
   </div>
@@ -107,89 +99,44 @@
     <!-- HERO -->
     <section id="home" class="hero">
       <div class="hero-content">
-        <h1 class="hero-title" data-animate="fade-up">
-          Hi, I'm <span class="accent">Methembe</span><br>
-          <span class="hero-subtitle">I am <span class="typing"></span></span>
-        </h1>
-        <p class="hero-desc" data-animate="fade-up">
-          A Software developer exploring how code, AI, and digital marketing
-          come together to create high-performing digital experiences.
-        </p>
+        <span class="hero-kicker"><span class="hero-kicker-dot"></span> SOFTWARE DEVELOPER · DIGITAL SOLUTIONS & TECHNOLOGY</span>
+        <h1 class="hero-title" data-animate="fade-up">Methembe<br><span class="accent">Mkhize.</span></h1>
+        <p class="hero-role" data-animate="fade-up">Software Developer | Digital Solutions & Technology</p>
+        <p class="hero-desc" data-animate="fade-up">I develop digital and technology solutions that help organisations modernise operations, strengthen customer experiences and create new opportunities. My work brings together software engineering, product thinking, UI/UX, digital strategy, AI integration and practical IT expertise.</p>
+        <p class="hero-recognition" data-animate="fade-up">Software Development graduate · <strong>Best Student in Software Development Award — Class of 2026</strong> · Certificate of Excellence for Outstanding Student in the Software Development Department</p>
         <div class="hero-buttons" data-animate="fade-up">
-          <a href="#projects" class="btn btn-primary">
-            <span>View Projects</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
-          <a href="#contact" class="btn btn-ghost">
-            <span>Contact Me</span>
-          </a>
-          <a href="Methembe_Mkhize_CV.pdf" download class="btn btn-ghost">
-            <span>Download CV</span>
-            <i class="fas fa-download"></i>
-          </a>
+          <a href="#projects" class="btn btn-primary"><span>Explore my work</span><i class="fas fa-arrow-right"></i></a>
+          <a href="#contact" class="btn btn-ghost"><span>Discuss a project</span></a>
         </div>
-        <div class="hero-stats" data-animate="fade-up">
-          <div class="stat">
-            <span class="stat-num">10+</span>
-            <span class="stat-label">Projects Built</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-num">10+</span>
-            <span class="stat-label">Technologies</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-num">100%</span>
-            <span class="stat-label">Responsive</span>
-          </div>
-        </div>
+        <div class="hero-footnote" data-animate="fade-up"><span>SOFTWARE DEVELOPMENT</span><span>·</span><span>UI/UX & DIGITAL MARKETING</span><span>·</span><span>IT & AI SOLUTIONS</span></div>
       </div>
       <div class="hero-visual" data-animate="fade-up">
-        <div class="portrait-frame">
-          <video class="portrait-video" autoplay muted loop playsinline>
-            <source src="background.mp4" type="video/mp4">
+        <div class="portrait-frame hero-video-frame">
+          <video class="portrait-image hero-robot-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://images.pexels.com/videos/8087021/artificial-intelligence-children-dad-family-8087021.jpeg?auto=compress&dpr=1&h=750&w=1260" aria-label="Humanoid robot performing movements in a dark studio">
+            <source src="https://videos.pexels.com/video-files/8087021/8087021-hd_1080_1920_25fps.mp4" type="video/mp4">
           </video>
-          <div class="portrait-glow"></div>
-          <div class="portrait-ring"></div>
+          <div class="portrait-caption"><span>TECHNOLOGY</span><span>AI · ROBOTICS · INNOVATION</span></div>
         </div>
       </div>
     </section>
+    <div class="value-strip" aria-label="Areas of work"><span>Digital experiences</span><i></i><span>Custom applications</span><i></i><span>Business workflows</span><i></i><span>Product thinking</span></div>
 
     <!-- ABOUT -->
-    <section id="about" class="section">
+    <section id="about" class="section dark-section">
       <div class="section-inner">
-        <span class="section-tag" data-animate="slide-left">01 — ABOUT</span>
-        <h2 class="section-title" data-animate="clip-reveal">A bit about me</h2>
+        <span class="section-tag" data-animate="slide-left">01 — THE APPROACH</span>
         <div class="about-grid" data-animate="fade-up">
           <div class="about-statement">
-            <p>I'm a Software Developer who enjoys turning ideas into digital experiences that are useful, intuitive, and well designed.</p>
-            <p>I'm interested in more than just writing code. I enjoy exploring how a product works, how people interact with it, and how it can connect with the right audience. That's what led me to explore software development alongside product design and digital marketing.</p>
-            <p>Through personal and collaborative projects, I've had the opportunity to design and build responsive web experiences, work with UI/UX principles, use Git and GitHub, and take projects from an idea to a deployed product.</p>
-            <p>I'm currently completing a Software Development Specialization at Uncommon.org, where I'm continuing to learn by building, experimenting, and solving real problems.</p>
-            <p>At the end of the day, I enjoy <strong>building things, learning along the way, and creating digital products that people can actually find useful.</strong></p>
+            <h2 class="section-title">I connect technology, design and business thinking.</h2>
+            <p>I work at the intersection of software engineering, digital innovation and technology. I develop solutions that help organisations modernise their operations, enhance customer experiences and unlock new opportunities through technology.</p>
+            <p>My approach brings together software engineering, product thinking, UI/UX, digital strategy, AI integration and practical IT expertise. I look beyond individual deliverables to understand how technology can improve the way an organisation operates and serves its customers.</p>
+            <p>I value thoughtful design, maintainable code, clear communication and testing the details before delivery. Whether I’m building from scratch or improving an existing platform, the goal is to solve a real problem and make the result useful.</p>
           </div>
-          <div class="about-stats">
-            <div class="about-stat-card glass">
-              <i class="fas fa-layer-group"></i>
-              <span class="about-stat-num">10+</span>
-              <span class="about-stat-label">Projects Built</span>
-            </div>
-            <div class="about-stat-card glass">
-              <i class="fas fa-code"></i>
-              <span class="about-stat-num">10+</span>
-              <span class="about-stat-label">Technologies</span>
-            </div>
-            <div class="about-stat-card glass">
-              <i class="fas fa-mobile-screen"></i>
-              <span class="about-stat-num">100%</span>
-              <span class="about-stat-label">Responsive Design</span>
-            </div>
-            <div class="about-stat-card glass">
-              <i class="fab fa-figma"></i>
-              <span class="about-stat-num">Figma</span>
-              <span class="about-stat-label">& Git</span>
-            </div>
+          <div class="about-aside">
+            <div class="about-aside-line"><span>01</span><p>Understand the business and the people using the product.</p></div>
+            <div class="about-aside-line"><span>02</span><p>Plan a clear, considered digital experience.</p></div>
+            <div class="about-aside-line"><span>03</span><p>Build, test and refine the solution.</p></div>
+            <div class="about-aside-note">Independent practice<br>Working remotely across markets</div>
           </div>
         </div>
       </div>
@@ -198,8 +145,8 @@
     <!-- SKILLS -->
     <section id="skills" class="section">
       <div class="section-inner">
-        <span class="section-tag" data-animate="slide-left">02 — SKILLS</span>
-        <h2 class="section-title" data-animate="clip-reveal">Tools & Technologies</h2>
+        <span class="section-tag" data-animate="slide-left">TECHNICAL TOOLKIT</span>
+        <h2 class="section-title" data-animate="clip-reveal">The tools behind the work.</h2>
         <div class="skills-grid">
           <div class="skill-card glass" data-animate="scale-in">
             <div class="skill-header">
@@ -208,6 +155,10 @@
             </div>
             <div class="skill-list">
               <div class="skill-item"><i class="fab fa-js"></i><span>JavaScript</span></div>
+              <div class="skill-item"><i class="fas fa-code"></i><span>TypeScript</span></div>
+              <div class="skill-item"><i class="fas fa-layer-group"></i><span>Next.js</span></div>
+              <div class="skill-item"><i class="fas fa-server"></i><span>Node.js</span></div>
+              <div class="skill-item"><i class="fas fa-database"></i><span>PostgreSQL</span></div>
               <div class="skill-item"><i class="fab fa-react"></i><span>React</span></div>
               <div class="skill-item"><i class="fab fa-python"></i><span>Python</span></div>
               <div class="skill-item"><i class="fab fa-html5"></i><span>HTML5</span></div>
@@ -256,53 +207,133 @@
               <div class="skill-item"><i class="fab fa-chrome"></i><span>Chrome DevTools</span></div>
             </div>
           </div>
+        <div class="skill-card glass" data-animate="scale-in">
+<div class="skill-header"><span class="skill-num">05</span><h3>AI & IT Solutions</h3></div>
+<div class="skill-list">
+<div class="skill-item"><i class="fas fa-brain"></i><span>AI Tool Integration</span></div>
+<div class="skill-item"><i class="fas fa-terminal"></i><span>Prompt Engineering</span></div>
+<div class="skill-item"><i class="fas fa-gears"></i><span>Workflow Automation</span></div>
+<div class="skill-item"><i class="fas fa-screwdriver-wrench"></i><span>IT Troubleshooting</span></div>
+<div class="skill-item"><i class="fas fa-laptop-medical"></i><span>Application Support</span></div>
+<div class="skill-item"><i class="fas fa-network-wired"></i><span>Technical Problem-Solving</span></div>
+</div></div>
+</div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE, EDUCATION & ENGINEERING PROOF -->
+    <section id="career" class="section career-section">
+      <div class="section-inner">
+        <span class="section-tag" data-animate="slide-left">CAREER · EDUCATION · ENGINEERING</span>
+        <h2 class="section-title" data-animate="clip-reveal">The experience behind the work.</h2>
+        <p class="section-intro">A combination of practical project delivery, formal software development training and hands-on application engineering.</p>
+        <div class="career-grid">
+          <article class="career-card glass" data-animate="fade-up">
+            <span class="career-eyebrow">PROFESSIONAL EXPERIENCE · 2026</span>
+            <h3>Infinity Choice Media</h3>
+            <p class="career-role">Internship · Web & Digital Projects</p>
+            <ul class="career-list">
+              <li>Contributed to client website development, design refinements and digital project delivery.</li>
+              <li>Worked on responsive interfaces, content updates, troubleshooting and testing across active client projects.</li>
+              <li>Collaborated around feedback, delivery requirements and project handover.</li>
+            </ul>
+            <p class="career-footnote">Practical experience in a multi-client digital agency environment.</p>
+          </article>
+          <article class="career-card glass" data-animate="fade-up">
+            <span class="career-eyebrow">EDUCATION & RECOGNITION · CLASS OF 2026</span>
+            <h3>Uncommon.org – Vincent Bohlen Innovation</h3>
+            <p class="career-role">Software Development Specialization</p>
+            <ul class="career-list">
+              <li><strong>Best Student in Software Development Award</strong></li>
+              <li><strong>Certificate of Excellence</strong> for Outstanding Student in the Software Development Department.</li>
+            </ul>
+            <a class="career-download" href="/Methembe_Mkhize_CV.pdf" download>
+              <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV
+            </a>
+          </article>
+          <article class="career-card career-proof-card glass" data-animate="fade-up">
+            <span class="career-eyebrow">FEATURED ENGINEERING PROJECT</span>
+            <h3>Visit Victoria Falls</h3>
+            <p class="career-role">Full-stack software development capstone</p>
+            <div class="career-metrics">
+              <div><strong>22</strong><span>Application routes</span></div>
+              <div><strong>3</strong><span>API routes</span></div>
+              <div><strong>5</strong><span>Core content collections</span></div>
+              <div><strong>2</strong><span>AI-assisted tools with fallbacks</span></div>
+            </div>
+            <p class="career-footnote">Built with Next.js App Router, structured content and server-side application routes.</p>
+            <a class="career-download" href="/work/visit-victoria-falls/">
+              Explore the technical case study <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section services-section dark-section">
+      <div class="section-inner">
+        <span class="section-tag" data-animate="slide-left">02 — HOW I CAN HELP</span>
+        <h2 class="section-title" data-animate="clip-reveal">From first idea to better digital operations.</h2>
+        <p class="section-intro">A focused set of development and design services, shaped around what your organisation actually needs.</p>
+        <div class="services-grid">
+          <article class="service-card glass" data-animate="scale-in"><span class="service-number">01 / BUILD</span><i class="fas fa-arrow-up-right-from-square"></i><h3>Website Development</h3><p>Professional, responsive websites that communicate clearly, build confidence and give customers a better way to engage with your business.</p><div class="service-tags"><span>Corporate websites</span><span>Landing pages</span><span>Brand platforms</span></div></article>
+          <article class="service-card glass" data-animate="scale-in"><span class="service-number">02 / TRANSFORM</span><i class="fas fa-wand-magic-sparkles"></i><h3>Website Redesign & Improvement</h3><p>Refreshing existing digital experiences through stronger structure, clearer journeys, responsive design and practical performance improvements.</p><div class="service-tags"><span>Redesigns</span><span>UX improvements</span><span>SEO foundations</span></div></article>
+          <article class="service-card glass" data-animate="scale-in"><span class="service-number">03 / DEVELOP</span><i class="fas fa-layer-group"></i><h3>Custom Business Systems</h3><p>Purpose-built applications that organise information, simplify workflows and make day-to-day operations easier to manage.</p><div class="service-tags"><span>Dashboards</span><span>Portals</span><span>Database applications</span></div></article>
+          <article class="service-card glass" data-animate="scale-in"><span class="service-number">04 / CONNECT</span><i class="fas fa-diagram-project"></i><h3>Integrations & Digital Support</h3><p>Connecting services and improving existing platforms through API integrations, technical refinements and ongoing application support.</p><div class="service-tags"><span>API integrations</span><span>Maintenance</span><span>Technical support</span></div></article>
+        <article class="service-card glass" data-animate="scale-in"><span class="service-number">05 / POSITION</span><i class="fas fa-bullhorn"></i><h3>Digital Marketing & Growth</h3><p>Helping businesses strengthen their digital presence through search visibility, content planning, social media, email campaigns and clear digital communication.</p><div class="service-tags"><span>SEO</span><span>Content strategy</span><span>Social media</span><span>Email marketing</span></div></article>
+<article class="service-card glass" data-animate="scale-in"><span class="service-number">06 / EXPERIENCE</span><i class="fas fa-pen-ruler"></i><h3>UI/UX & Digital Product Design</h3><p>Designing intuitive interfaces and user journeys, translating business requirements into clear wireframes, prototypes and responsive digital experiences.</p><div class="service-tags"><span>UI/UX design</span><span>Figma</span><span>Wireframes</span><span>Prototyping</span></div></article></div>
       </div>
     </section>
 
     <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="section-inner">
-        <span class="section-tag" data-animate="slide-left">03 — WHAT I DO</span>
-        <h2 class="section-title" data-animate="clip-reveal">Experience</h2>
-        <div class="exp-grid">
-          <div class="exp-card glass" data-animate="scale-in">
-            <i class="fas fa-code exp-icon"></i>
-            <h3>Frontend Developer</h3>
-            <p>Building responsive web applications with clean UI and engaging interactions using HTML, CSS, and JavaScript.</p>
-          </div>
-          <div class="exp-card glass" data-animate="scale-in">
-            <i class="fas fa-palette exp-icon"></i>
-            <h3>UI/UX Designer</h3>
-            <p>Designing intuitive user experiences and modern interfaces with a focus on accessibility and visual hierarchy.</p>
-          </div>
-          <div class="exp-card glass" data-animate="scale-in">
-            <i class="fas fa-bullhorn exp-icon"></i>
-            <h3>Digital Marketing</h3>
-            <p>Applying content marketing, SEO, and AI-driven strategies to build high-performing digital experiences.</p>
-          </div>
-          <div class="exp-card glass" data-animate="scale-in">
-            <i class="fas fa-rocket exp-icon"></i>
-            <h3>Digital Product Builder</h3>
-            <p>Transforming ideas into functional digital products through research, design, and iterative development.</p>
-          </div>
-          <div class="exp-card glass" data-animate="scale-in">
-            <i class="fas fa-lightbulb exp-icon"></i>
-            <h3>Product Thinker</h3>
-            <p>Looking beyond the interface to understand the problem, the user, and the purpose behind a product — and finding practical ways to bring those ideas to life.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section id="experience" class="section experience-section">
+<div class="section-inner">
+<span class="section-tag" data-animate="slide-left">03 — TECHNOLOGY & OPERATIONS</span>
+<h2 class="section-title" data-animate="clip-reveal">More than a website. A better way to work.</h2>
+<p class="section-intro">I help organisations make practical use of technology — from keeping existing systems working to introducing smarter tools and connected workflows.</p>
+<div class="services-grid extended-capabilities">
+<article class="service-card glass" data-animate="scale-in"><span class="service-number">01 / SUPPORT</span><i class="fas fa-screwdriver-wrench"></i><h3>IT Support & Troubleshooting</h3><p>Diagnosing everyday hardware, software, connectivity and application issues, resolving technical problems and helping teams work with fewer interruptions.</p><div class="service-tags"><span>Technical diagnostics</span><span>Application support</span><span>Issue resolution</span></div></article>
+<article class="service-card glass" data-animate="scale-in"><span class="service-number">02 / INTELLIGENCE</span><i class="fas fa-brain"></i><h3>AI Integration & Prompting</h3><p>Identifying useful AI applications, integrating AI services into digital experiences and workflows, and designing effective prompts for practical business tasks.</p><div class="service-tags"><span>AI integrations</span><span>Prompt engineering</span><span>Workflow assistance</span></div></article>
+<article class="service-card glass" data-animate="scale-in"><span class="service-number">03 / IMPROVE</span><i class="fas fa-diagram-project"></i><h3>Systems & Workflow Improvement</h3><p>Reviewing existing digital processes, connecting platforms and reducing repetitive work through thoughtful integrations and lightweight automation.</p><div class="service-tags"><span>API connections</span><span>Process improvement</span><span>Automation</span></div></article>
+</div></div></section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="section">
+
+        <!-- PROJECTS -->
+    <section id="projects" class="section dark-section">
       <div class="section-inner">
-        <span class="section-tag" data-animate="slide-left">04 — WORK</span>
-        <h2 class="section-title" data-animate="clip-reveal">Featured Projects</h2>
+        <span class="section-tag" data-animate="slide-left">05 — WORK</span>
+        <h2 class="section-title" data-animate="clip-reveal">Selected work<span class="accent">.</span></h2>
+        <div class="project-filters" role="group" aria-label="Filter projects by industry">
+<button class="project-filter active" data-filter="all" aria-pressed="true">All industries</button>
+<button class="project-filter" data-filter="travel-hospitality" aria-pressed="false">Travel & hospitality</button>
+<button class="project-filter" data-filter="aviation-transport" aria-pressed="false">Aviation & transport</button>
+<button class="project-filter" data-filter="fashion-retail" aria-pressed="false">Fashion & retail</button>
+<button class="project-filter" data-filter="food-beverage" aria-pressed="false">Food & beverage</button>
+<button class="project-filter" data-filter="media-entertainment" aria-pressed="false">Media & entertainment</button>
+<button class="project-filter" data-filter="education-careers" aria-pressed="false">Education & careers</button>
+<button class="project-filter" data-filter="technology" aria-pressed="false">Technology & platforms</button>
+<button class="project-filter" data-filter="personal-care" aria-pressed="false">Personal care</button>
+<button class="project-filter" data-filter="real-estate" aria-pressed="false">Real estate</button>
+<button class="project-filter" data-filter="healthcare" aria-pressed="false">Healthcare</button>
+</div>
+<p class="projects-note">A curated selection of live builds, application projects and independent concepts. Each project is identified clearly so you can understand the type of work and explore its implementation.</p>
         <div class="projects-grid">
 
-          <div class="project-card glass" data-animate="scale-in" data-case="launch-path">
+          <div class="project-card glass" data-animate="scale-in" data-case="visit-victoria-falls" data-category="travel platforms" data-industry="travel-hospitality">
+            <div class="project-image gradient-surface-2"><img src="images/projects/Visit-Victoria-Falls.jpg" alt="Visit Victoria Falls tourism platform homepage screenshot" loading="lazy"></div>
+            <div class="project-body">
+              <div class="project-category">Tourism · Full-stack Capstone</div>
+              <h3>Visit Victoria Falls</h3>
+              <p>A tourism discovery and trip-planning platform built to help visitors explore Victoria Falls. Includes an AI-assisted trip planner and a structured multi-route application.</p>
+              <div class="project-tags"><span>Next.js</span><span>JavaScript</span><span>OpenAI API</span><span>API Routes</span><span>Responsive UI</span></div>
+              <div class="project-actions"><a href="https://visit-victoria-falls.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a><a class="btn-case-study" href="/work/visit-victoria-falls/" aria-label="Read visit victoria falls case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a class="project-github-link" href="https://github.com/Methembe11/visit-victoria-falls" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
+              <div class="case-study-panel"><div class="case-study-content"><div class="case-col"><h4>Purpose</h4><p>Create a single digital starting point for discovering Victoria Falls and planning a visit.</p></div><div class="case-col"><h4>Build</h4><p>Built with Next.js App Router, 22 application routes and 3 API routes, with an OpenAI-powered trip-planning experience.</p></div><div class="case-col"><h4>Focus</h4><p>Combines destination content, structured navigation and AI-assisted planning in a responsive product experience.</p></div></div></div>
+            </div>
+          </div>
+
+          <div class="project-card glass" data-animate="scale-in" data-case="launch-path" data-category="platforms" data-industry="education-careers technology">
             <div class="project-image gradient-crimson-1">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -317,10 +348,10 @@
                 <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>Styled Components</span><span>React Router</span><span>Git/GitHub</span>
               </div>
               <div class="project-actions">
-                <a href="https://launch-path-ivory.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://launch-path-ivory.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                
+                <a class="btn-case-study" href="/work/launch-path/" aria-label="Read launch path case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/LaunchPath" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -336,12 +367,12 @@
                     <p>A fully responsive, accessible website with improved load times and a cleaner visual experience across all devices.</p>
                   </div>
                 </div>
-                <button class="btn-read-more">Read Full Case Study <i class="fas fa-arrow-right"></i></button>
+                <a class="btn-read-more" href="/work/launch-path/">Read Full Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="aeris">
+          <div class="project-card glass" data-animate="scale-in" data-case="aeris" data-category="platforms" data-industry="aviation-transport technology">
             <div class="project-image gradient-surface-1">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -356,10 +387,10 @@
                 <span>React</span><span>TypeScript</span><span>Vite</span><span>React Router</span><span>Design Systems</span>
               </div>
               <div class="project-actions">
-                <a href="https://aeris-m.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://aeris-m.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                
+                <a class="btn-case-study" href="/work/aeris/" aria-label="Read aeris case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/AERIS" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -375,12 +406,12 @@
                     <p>A premium aviation experience combining data-heavy products with thoughtful user experience design and responsive layouts.</p>
                   </div>
                 </div>
-                <button class="btn-read-more">Read Full Case Study <i class="fas fa-arrow-right"></i></button>
+                <a class="btn-read-more" href="/work/aeris/">Read Full Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="velaire">
+          <div class="project-card glass" data-animate="scale-in" data-case="velaire" data-category="concepts" data-industry="fashion-retail">
             <div class="project-image gradient-crimson-2">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -388,17 +419,16 @@
               <img src="images/velaire.png" alt="VELAIRE — Luxury Fashion House">
             </div>
             <div class="project-body">
-              <div class="project-category">Luxury Fashion</div>
+              <div class="project-category">Luxury Fashion · Independent Concept</div>
               <h3>VELAIRE</h3>
               <p>A luxury fashion house digital brand world designed to communicate culture, craftsmanship, and modern luxury beyond e-commerce.</p>
               <div class="project-tags">
                 <span>React</span><span>Vite</span><span>React Router</span><span>JavaScript</span><span>Editorial Design</span>
               </div>
               <div class="project-actions">
-                <a href="https://velaire.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://velaire.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                <a class="btn-case-study" href="/work/velaire/" aria-label="Read velaire case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/Velaire" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -414,12 +444,12 @@
                     <p>A brand ecosystem that sells belonging, identity, and culture before products, using sophisticated typography, whitespace, and architectural layouts.</p>
                   </div>
                 </div>
-                <button class="btn-read-more">Read Full Case Study <i class="fas fa-arrow-right"></i></button>
+                <a class="btn-read-more" href="/work/velaire/">Read Full Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="vicfalls-one">
+          <div class="project-card glass" data-animate="scale-in" data-case="vicfalls-one" data-category="platforms travel" data-industry="travel-hospitality technology">
             <div class="project-image gradient-surface-2">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -434,10 +464,9 @@
                 <span>React</span><span>Styled Components</span><span>Framer Motion</span><span>Node.js</span><span>PostgreSQL</span>
               </div>
               <div class="project-actions">
-                <a href="https://vicfalls-one.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://vicfalls-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                <a class="btn-case-study" href="/work/vicfalls-one/" aria-label="Read vicfalls one case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/Vicfalls-One" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -453,12 +482,12 @@
                     <p>A full-stack tourism platform demonstrating product thinking and the ability to design systems solving real-world business problems.</p>
                   </div>
                 </div>
-                <button class="btn-read-more">Read Full Case Study <i class="fas fa-arrow-right"></i></button>
+                <a class="btn-read-more" href="/work/vicfalls-one/">Read Full Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="flyta-vertex">
+          <div class="project-card glass" data-animate="scale-in" data-case="flyta-vertex" data-category="platforms websites" data-industry="aviation-transport travel-hospitality">
             <div class="project-image gradient-crimson-3">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -473,10 +502,9 @@
                 <span>React</span><span>JavaScript</span><span>Styled Components</span><span>Framer Motion</span><span>REST APIs</span>
               </div>
               <div class="project-actions">
-                <a href="https://flyta-vertex.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://flyta-vertex.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                <a class="btn-case-study" href="/work/flyta-vertex/" aria-label="Read flyta vertex case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/Flyta-Vertex" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -492,12 +520,12 @@
                     <p>A service-oriented platform solving real-world transportation challenges while maintaining focus on usability and customer trust.</p>
                   </div>
                 </div>
-                <button class="btn-read-more">Read Full Case Study <i class="fas fa-arrow-right"></i></button>
+                <a class="btn-read-more" href="/work/flyta-vertex/">Read Full Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="mbano-manor">
+          <div class="project-card glass" data-animate="scale-in" data-case="mbano-manor" data-category="travel concepts" data-industry="travel-hospitality">
             <div class="project-image gradient-surface-3">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -505,17 +533,16 @@
               <img src="images/mbano-manor.png" alt="Mbano Manor — Luxury Hospitality">
             </div>
             <div class="project-body">
-              <div class="project-category">Hospitality Website</div>
+              <div class="project-category">Hospitality · Independent Concept</div>
               <h3>Mbano Manor</h3>
               <p>A luxury hospitality website concept using immersive storytelling, elegant typography, and premium digital experience design.</p>
               <div class="project-tags">
                 <span>React</span><span>Vite</span><span>React Router</span><span>Styled Components</span><span>Context API</span>
               </div>
               <div class="project-actions">
-                <a href="https://mbano-manor.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://mbano-manor.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                <a class="btn-case-study" href="/work/mbano-manor/" aria-label="Read mbano manor case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/Mbano-Manor" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -531,12 +558,12 @@
                     <p>An emotionally engaging experience supporting luxury branding through large imagery, elegant typography, and smooth interactions.</p>
                   </div>
                 </div>
-                <button class="btn-read-more">Read Full Case Study <i class="fas fa-arrow-right"></i></button>
+                <a class="btn-read-more" href="/work/mbano-manor/">Read Full Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="netflix-clone">
+          <div class="project-card glass" data-animate="scale-in" data-case="netflix-clone" data-category="platforms" data-industry="media-entertainment technology">
             <div class="project-image gradient-crimson-1">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -551,10 +578,9 @@
                 <span>React</span><span>JavaScript</span><span>React Router</span><span>TMDB API</span><span>State Management</span>
               </div>
               <div class="project-actions">
-                <a href="https://netflix-clone-m.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://netflix-clone-m.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                <a class="btn-case-study" href="/work/netflix-clone/" aria-label="Read Netflix Clone case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/Netflix-clone" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -575,7 +601,7 @@
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="smoke-house">
+          <div class="project-card glass" data-animate="scale-in" data-case="smoke-house" data-category="websites concepts" data-industry="food-beverage travel-hospitality">
             <div class="project-image gradient-surface-1">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -590,10 +616,9 @@
                 <span>HTML/CSS</span><span>JavaScript</span><span>GSAP</span><span>Figma</span>
               </div>
               <div class="project-actions">
-                <a href="https://smoke-house-website-redesign.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://smoke-house-website-redesign.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                <a class="btn-case-study" href="/work/smoke-house/" aria-label="Read Smoke House Redesign case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/Smoke-House-Website-Redesign" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -614,7 +639,7 @@
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="malika-elite">
+          <div class="project-card glass" data-animate="scale-in" data-case="malika-elite" data-category="websites concepts" data-industry="fashion-retail">
             <div class="project-image gradient-crimson-2">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -622,17 +647,16 @@
               <img src="images/projects/Malika-Elite.png" alt="Malika Elite — African luxury brand mobile app interface">
             </div>
             <div class="project-body">
-              <div class="project-category">Luxury Brand</div>
+              <div class="project-category">Luxury Brand · Independent Concept</div>
               <h3>Malika Elite</h3>
               <p>A mobile-first luxury lifestyle application combining brand storytelling, curated collections, and premium digital interactions.</p>
               <div class="project-tags">
                 <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>Styled Components</span><span>Figma</span>
               </div>
               <div class="project-actions">
-                <a href="https://malika-elite.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://malika-elite.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                <a class="btn-case-study" href="/work/malika-elite/" aria-label="Read Malika Elite case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/Malika-Elite" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -653,7 +677,7 @@
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="delta">
+          <div class="project-card glass" data-animate="scale-in" data-case="delta" data-category="websites" data-industry="media-entertainment">
             <div class="project-image gradient-surface-2">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -668,10 +692,9 @@
                 <span>HTML/CSS</span><span>JavaScript</span><span>Figma</span><span>Responsive</span>
               </div>
               <div class="project-actions">
-                <a href="https://delta-production.vercel.app/pages/home.html" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://delta-production.vercel.app/pages/home.html" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                <a class="btn-case-study" href="/work/delta/" aria-label="Read Delta Production case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/Delta" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -692,7 +715,7 @@
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="jumpstart">
+          <div class="project-card glass" data-animate="scale-in" data-case="jumpstart" data-category="platforms" data-industry="education-careers technology">
             <div class="project-image gradient-crimson-3">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -707,10 +730,9 @@
                 <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>Styled Components</span><span>React Router</span>
               </div>
               <div class="project-actions">
-                <a href="https://jumpstart-mkhize.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://jumpstart-mkhize.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                <a class="btn-case-study" href="/work/jumpstart/" aria-label="Read Jumpstart case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11/Jumpstart" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -731,7 +753,7 @@
             </div>
           </div>
 
-          <div class="project-card glass" data-animate="scale-in" data-case="vicfalls">
+          <div class="project-card glass" data-animate="scale-in" data-case="vicfalls" data-category="platforms travel" data-industry="media-entertainment">
             <div class="project-image gradient-surface-3">
               <div class="macos-bar">
                 <span class="macos-dot"></span><span class="macos-dot"></span><span class="macos-dot"></span>
@@ -746,10 +768,9 @@
                 <span>HTML/CSS</span><span>JavaScript</span><span>Figma</span><span>Responsive</span><span>Git/GitHub</span>
               </div>
               <div class="project-actions">
-                <a href="https://vic-falls-televivi-oelv.vercel.app/" target="_blank" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
-                <a href="#" class="btn-project-ghost"><i class="fab fa-github"></i></a>
-                <button class="btn-case-study">Case Study <i class="fas fa-chevron-down"></i></button>
-              </div>
+                <a href="https://vic-falls-televivi-oelv.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a>
+                <a class="btn-case-study" href="/work/vicfalls/" aria-label="Read VicFalls Televivi case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="project-github-link" href="https://github.com/Methembe11" target="_blank" rel="noopener noreferrer" aria-label="GitHub repositories" title="Browse GitHub repositories"><i class="fab fa-github" aria-hidden="true"></i></a></div>
               <div class="case-study-panel">
                 <div class="case-study-content">
                   <div class="case-col">
@@ -770,62 +791,77 @@
             </div>
           </div>
 
+<article class="project-card glass project-card-new" data-animate="scale-in" data-case="african-sun" data-category="travel concepts" data-industry="travel-hospitality">
+<div class="project-image gradient-surface-2"><img src="images/projects/African-Sun.jpg" alt="African Sun hospitality website redesign screenshot" loading="lazy"></div>
+<div class="project-body"><div class="project-category">HOSPITALITY REDESIGN</div><h3>African Sun</h3><p>A luxury-focused website redesign concept, refining presentation, navigation and the digital experience across hotel properties.</p><div class="project-tags"><span>Next.js</span><span>JavaScript</span><span>UX redesign</span></div><div class="project-actions"><a class="project-github-link" href="https://github.com/Methembe11/African-sun" target="_blank" rel="noopener noreferrer" aria-label="View GitHub repository for vicfalls" title="View source code"><i class="fab fa-github" aria-hidden="true"></i></a><a class="btn-case-study" href="/work/african-sun/" aria-label="Read african sun case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></div><div class="case-study-panel"><div class="case-study-content"><div class="case-col"><h4>Overview</h4><p>A luxury-focused website redesign concept for a hospitality group.</p></div><div class="case-col"><h4>Approach</h4><p>Refined presentation, navigation and the digital experience across hotel properties.</p></div><div class="case-col"><h4>Outcome</h4><p>A more considered hospitality website direction focused on clarity and premium positioning.</p></div></div></div></article><article class="project-card glass project-card-new" data-animate="scale-in" data-case="elephant-hills" data-category="travel concepts" data-industry="travel-hospitality">
+<div class="project-image gradient-surface-2"><img src="images/projects/Elephant-Hills.jpg" alt="Elephant Hills Hotel website concept screenshot" loading="lazy"></div>
+<div class="project-body"><div class="project-category">HOSPITALITY WEBSITE CONCEPT</div><h3>Elephant Hills Hotel</h3><p>A multi-page resort website concept covering accommodation, golf, experiences, dining and enquiries.</p><div class="project-tags"><span>Next.js</span><span>React</span><span>Multi-page website</span></div><div class="project-actions"><a class="project-github-link" href="https://github.com/Methembe11/Elephant-Hills-Hotel" target="_blank" rel="noopener noreferrer" aria-label="View elephant-hills source repository" title="View source code"><i class="fab fa-github" aria-hidden="true"></i></a><a class="btn-case-study" href="/work/elephant-hills/" aria-label="Read elephant hills case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></div><div class="case-study-panel"><div class="case-study-content"><div class="case-col"><h4>Overview</h4><p>A multi-page resort website concept covering accommodation, golf, experiences and dining.</p></div><div class="case-col"><h4>Approach</h4><p>Structured the website around key guest journeys and the resort's main offerings.</p></div><div class="case-col"><h4>Outcome</h4><p>A comprehensive hospitality website concept designed to make exploring the property easier.</p></div></div></div></article><article class="project-card glass project-card-new" data-animate="scale-in" data-case="africa-travel" data-category="travel websites" data-industry="travel-hospitality">
+<div class="project-image gradient-surface-2"><img src="images/projects/Africa-Travel.jpg" alt="Africa Travel website screenshot" loading="lazy"></div>
+<div class="project-body"><div class="project-category">TRAVEL WEBSITE REBUILD</div><h3>Africa Travel</h3><p>A responsive rebuild concept with structured destination, activity and safari content and a refreshed visual direction.</p><div class="project-tags"><span>Next.js</span><span>JavaScript</span><span>Responsive design</span></div><div class="project-actions"><a class="project-github-link" href="https://github.com/Methembe11/africa-travel" target="_blank" rel="noopener noreferrer" aria-label="View africa-travel source repository" title="View source code"><i class="fab fa-github" aria-hidden="true"></i></a><a class="btn-case-study" href="/work/africa-travel/" aria-label="Read africa travel case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></div><div class="case-study-panel"><div class="case-study-content"><div class="case-col"><h4>Overview</h4><p>A responsive travel website rebuild concept with destination, activity and safari content.</p></div><div class="case-col"><h4>Approach</h4><p>Reworked the content structure and visual direction for a clearer browsing experience.</p></div><div class="case-col"><h4>Outcome</h4><p>A more cohesive travel website experience with responsive layouts.</p></div></div></div></article><article class="project-card glass project-card-new" data-animate="scale-in" data-case="inyoni-safaris" data-category="travel websites" data-industry="travel-hospitality">
+<div class="project-image gradient-surface-2"><img src="images/projects/Inyoni-Safaris.jpg" alt="Inyoni Overland Safaris website screenshot" loading="lazy"></div>
+<div class="project-body"><div class="project-category">BUSINESS WEBSITE</div><h3>Inyoni Overland Safaris</h3><p>Website development and refinements for an overland safari operator, with content additions and responsive presentation.</p><div class="project-tags"><span>Next.js</span><span>React</span><span>Client-facing project</span></div><div class="project-actions"><a class="project-github-link" href="https://github.com/Methembe11" target="_blank" rel="noopener noreferrer" aria-label="Ask for access to the private Inyoni Safaris repository" title="Private source — access available on request"><i class="fab fa-github" aria-hidden="true"></i></a><a class="btn-case-study" href="/work/inyoni-safaris/" aria-label="Read inyoni safaris case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></div><div class="case-study-panel"><div class="case-study-content"><div class="case-col"><h4>Overview</h4><p>A business website for an overland safari operator.</p></div><div class="case-col"><h4>Approach</h4><p>Added and refined content while preserving the existing navigation and page structure.</p></div><div class="case-col"><h4>Outcome</h4><p>A clearer digital presentation of safari services and travel information.</p></div></div></div></article><article class="project-card glass project-card-new" data-animate="scale-in" data-case="ice-t-barbershop" data-category="websites concepts" data-industry="personal-care">
+<div class="project-image project-image-typographic"><span class="project-image-index">SELECTED WORK / 09</span><strong>Ice-T Barbershop</strong><small>LOCAL BUSINESS WEBSITE</small></div>
+<div class="project-body"><div class="project-category">LOCAL BUSINESS WEBSITE</div><h3>Ice-T Barbershop</h3><p>A modern business website concept designed to strengthen a local service brand and make key information easier to find.</p><div class="project-tags"><span>Next.js</span><span>React</span><span>Business website</span></div><div class="project-actions"><a class="project-github-link" href="https://github.com/Methembe11/Ice-T-Barbershop" target="_blank" rel="noopener noreferrer" aria-label="View ice-t-barbershop source repository" title="View source code"><i class="fab fa-github" aria-hidden="true"></i></a><a class="btn-case-study" href="/work/ice-t-barbershop/" aria-label="Read ice t barbershop case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></div><div class="case-study-panel"><div class="case-study-content"><div class="case-col"><h4>Overview</h4><p>A modern website concept for a local barbershop.</p></div><div class="case-col"><h4>Approach</h4><p>Focused on service presentation, business information and a stronger online presence.</p></div><div class="case-col"><h4>Outcome</h4><p>A focused business website concept designed to help customers discover the shop.</p></div></div></div></article><article class="project-card glass project-card-new" data-animate="scale-in" data-case="found-com" data-category="platforms" data-industry="technology">
+<div class="project-image project-image-typographic"><span class="project-image-index">SELECTED WORK / 10</span><strong>Found.com</strong><small>WEB APPLICATION</small></div>
+<div class="project-body"><div class="project-category">WEB APPLICATION</div><h3>Found.com</h3><p>A web application with a separate backend, representing work across interface development and server-side implementation.</p><div class="project-tags"><span>JavaScript</span><span>Node.js</span><span>Backend integration</span></div><div class="project-actions"><a class="project-github-link" href="https://github.com/Methembe11/Found.com" target="_blank" rel="noopener noreferrer" aria-label="View found-com source repository" title="View source code"><i class="fab fa-github" aria-hidden="true"></i></a><a class="btn-case-study" href="/work/found-com/" aria-label="Read found com case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div></div><div class="case-study-panel"><div class="case-study-content"><div class="case-col"><h4>Overview</h4><p>A web application repository with a separate backend.</p></div><div class="case-col"><h4>Approach</h4><p>The project is being reviewed before publishing a more detailed technical case study.</p></div><div class="case-col"><h4>Outcome</h4><p>The repository provides a view of the implementation; further technical detail can be added as the project is documented.</p></div></div></div></article>
+<article class="project-card glass project-card-new" data-animate="scale-in" data-case="jends-safaris" data-category="travel websites" data-industry="travel-hospitality">
+<div class="project-image gradient-surface-1"><img src="images/projects/Jends-Safaris.jpg" alt="Jend's Safaris website homepage screenshot" loading="lazy"></div>
+<div class="project-body"><div class="project-category">Safari Operator Website</div><h3>Jend's Safaris</h3><p>A safari operator website showcasing destination experiences, itineraries and travel services through a clear customer-facing digital experience.</p><div class="project-tags"><span>Safari tourism</span><span>Website experience</span><span>Responsive design</span></div><div class="project-actions"><a href="https://www.jendssafaris.co.zw/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site</a></div></div></article>
+<article class="project-card glass project-card-new" data-animate="scale-in" data-case="suny-safaris" data-category="travel websites" data-industry="travel-hospitality">
+<div class="project-image gradient-surface-2"><img src="images/projects/Suny-Safaris.jpg" alt="Suny Safaris website homepage screenshot" loading="lazy"></div>
+<div class="project-body"><div class="project-category">Safari Operator Website</div><h3>Suny Safaris</h3><p>A safari and travel website presenting tour experiences and helping prospective travellers explore services and plan enquiries.</p><div class="project-tags"><span>Safari tourism</span><span>Travel website</span><span>Responsive design</span></div><div class="project-actions"><a href="https://sunysafaris.co.zw/" target="_blank" rel="noopener noreferrer" class="btn-project-primary"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site</a></div></div></article>
+<article class="project-card glass project-card-new" data-animate="scale-in" data-case="city-social" data-category="travel websites" data-industry="food-beverage">
+<div class="project-image gradient-surface-3"><img src="images/projects/City-Social.jpg" alt="City Social website concept screenshot" loading="lazy"></div>
+<div class="project-body"><div class="project-category">HOSPITALITY & SOCIAL EXPERIENCE</div><h3>City Social</h3><p>A digital presence concept for City Social, focused on communicating its atmosphere, experience and offering to potential visitors.</p><div class="project-tags"><span>Brand experience</span><span>Web design</span><span>Hospitality</span></div><div class="project-actions"><a class="project-github-link" href="https://github.com/Methembe11/City-Social" target="_blank" rel="noopener noreferrer" aria-label="View City Social GitHub repository" title="View source code"><i class="fab fa-github" aria-hidden="true"></i></a></div></div></article>
+<article class="project-card glass project-card-new" data-animate="scale-in" data-case="beneath-africa-travel" data-category="travel websites" data-industry="travel-hospitality">
+<div class="project-image gradient-surface-1"><img src="images/projects/Beneath-Africa-Travel.jpg" alt="Beneath Africa Travel website screenshot" loading="lazy"></div>
+<div class="project-body"><div class="project-category">TRAVEL WEBSITE</div><h3>Beneath Africa Travel</h3><p>A travel-focused digital experience built around African destinations and experiences, with an emphasis on clear discovery and presentation.</p><div class="project-tags"><span>Travel platform</span><span>Web development</span><span>Responsive design</span></div><div class="project-actions"><a class="project-github-link" href="https://github.com/Methembe11/beneath-africa-travel" target="_blank" rel="noopener noreferrer" aria-label="View Beneath Africa Travel GitHub repository" title="View source code"><i class="fab fa-github" aria-hidden="true"></i></a></div></div></article>
+<article class="project-card glass project-card-new" data-animate="scale-in" data-case="tatenda-safaris" data-category="travel websites" data-industry="travel-hospitality">
+<div class="project-image gradient-surface-2"><img src="images/projects/Tatenda-Safaris.jpg" alt="Tatenda Safaris website screenshot" loading="lazy"></div>
+<div class="project-body"><div class="project-category">SAFARI WEBSITE</div><h3>Tatenda Safaris</h3><p>A safari website project presenting tour experiences and travel information in a structured, visitor-friendly format.</p><div class="project-tags"><span>Safari tourism</span><span>Web development</span><span>Responsive design</span></div><div class="project-actions"><a class="project-github-link" href="https://github.com/Methembe11/Tatenda-safaris" target="_blank" rel="noopener noreferrer" aria-label="View Tatenda Safaris GitHub repository" title="View source code"><i class="fab fa-github" aria-hidden="true"></i></a></div></div></article>
+<article class="project-card glass project-card-new" data-animate="scale-in" data-case="barotse-tours" data-category="travel websites" data-industry="travel-hospitality">
+<div class="project-image gradient-surface-3"><img src="images/projects/Barotse-Tours.jpg" alt="Barotse Tours website screenshot" loading="lazy"></div>
+<div class="project-body"><div class="project-category">TOURISM WEBSITE</div><h3>Barotse Tours</h3><p>A tourism website project designed to introduce visitors to Barotse travel experiences and make tour information easier to explore.</p><div class="project-tags"><span>Tourism</span><span>Web development</span><span>Responsive design</span></div><div class="project-actions"><a class="project-github-link" href="https://github.com/Methembe11/Barotse-Tours" target="_blank" rel="noopener noreferrer" aria-label="View Barotse Tours GitHub repository" title="View source code"><i class="fab fa-github" aria-hidden="true"></i></a></div></div></article>
+        </div>
+        <div class="projects-archive-wrap"><a class="projects-archive-link" href="https://github.com/Methembe11?tab=repositories" target="_blank" rel="noopener noreferrer">Explore all public repositories <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+        <div class="projects-more-wrap">
+          <p class="projects-count" id="projectsCount" aria-live="polite"></p>
+          <p class="projects-empty" id="projectsEmpty" aria-live="polite" hidden>No projects are currently listed in this industry. Check back as more work is added.</p>
+          <button class="projects-more-btn" id="projectsMore" type="button" aria-expanded="false">View more projects <i class="fas fa-arrow-down" aria-hidden="true"></i></button>
         </div>
       </div>
     </section>
 
-    <!-- JOURNEY -->
-    <section id="journey" class="section">
-      <div class="section-inner">
-        <span class="section-tag" data-animate="slide-left">05 — JOURNEY</span>
-        <h2 class="section-title" data-animate="clip-reveal">My Journey</h2>
-        <div class="editorial-list">
-          <div class="editorial-item" data-animate="slide-left">
-            <span class="editorial-num">01</span>
-            <p><strong>Where It Started</strong> — Started with HTML and CSS, learning how websites are structured, styled, and brought to life.</p>
-          </div>
-          <div class="editorial-item" data-animate="slide-left">
-            <span class="editorial-num">02</span>
-            <p><strong>Learning to Build</strong> — Moved into JavaScript and began understanding how to turn static pages into interactive experiences.</p>
-          </div>
-          <div class="editorial-item" data-animate="slide-left">
-            <span class="editorial-num">03</span>
-            <p><strong>From Pages to Products</strong> — Started building responsive websites and small projects, learning through experimentation, mistakes, and iteration.</p>
-          </div>
-          <div class="editorial-item" data-animate="slide-left">
-            <span class="editorial-num">04</span>
-            <p><strong>Designing the Experience</strong> — Developed an interest in UI/UX and product design, learning how to create interfaces that are visually appealing and easy to use.</p>
-          </div>
-          <div class="editorial-item" data-animate="slide-left">
-            <span class="editorial-num">05</span>
-            <p><strong>Building with Purpose</strong> — Expanded into Git, GitHub, collaboration, deployment, and practical development workflows while working on real projects.</p>
-          </div>
-          <div class="editorial-item" data-animate="slide-left">
-            <span class="editorial-num">06</span>
-            <p><strong>Beyond Development</strong> — Explored digital marketing, content, SEO, and AI to better understand how digital products reach people and create value.</p>
-          </div>
-          <div class="editorial-item" data-animate="slide-left">
-            <span class="editorial-num">07</span>
-            <p><strong>Where I Am Now</strong> — Currently completing a Software Development Specialization at Uncommon.org and continuing to build, learn, and experiment through hands-on projects.</p>
-          </div>
-          <div class="editorial-item" data-animate="slide-left">
-            <div class="editorial-future glass">
-              <div class="future-label">Future Goal</div>
-              <p>Build digital products that solve meaningful problems and create opportunities for people and communities across Africa.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="industries" class="section industries-section"><div class="section-inner">
+<span class="section-tag" data-animate="slide-left">06 — WHO I WORK WITH</span>
+<h2 class="section-title" data-animate="clip-reveal">Digital solutions for ambitious organisations.</h2>
+<p class="section-intro">I work across industries, adapting the website, platform or system to the way each organisation operates.</p>
+<div class="industry-grid">
+<article class="industry-card glass"><span class="industry-number">01</span><h3>Real estate & property development</h3><p class="industry-clients">Developers, luxury brokerages, property groups</p><p class="industry-solutions">Property platforms, project websites and lead-generation systems</p></article><article class="industry-card glass"><span class="industry-number">02</span><h3>Investment & private business groups</h3><p class="industry-clients">Family offices, holding companies, investment firms</p><p class="industry-solutions">Corporate websites, portals, dashboards and automation</p></article><article class="industry-card glass"><span class="industry-number">03</span><h3>Construction & engineering</h3><p class="industry-clients">Contractors, infrastructure groups, engineering firms</p><p class="industry-solutions">Corporate websites, project portfolios and tender portals</p></article><article class="industry-card glass"><span class="industry-number">04</span><h3>Financial & professional services</h3><p class="industry-clients">Advisory firms, accounting, legal and consulting practices</p><p class="industry-solutions">Corporate websites, client portals and workflow systems</p></article><article class="industry-card glass"><span class="industry-number">05</span><h3>Healthcare & private medical groups</h3><p class="industry-clients">Hospital groups, clinics and specialist practices</p><p class="industry-solutions">Websites, appointment systems and patient-facing portals</p></article><article class="industry-card glass"><span class="industry-number">06</span><h3>Manufacturing & industrial businesses</h3><p class="industry-clients">Manufacturers, distributors and suppliers</p><p class="industry-solutions">B2B websites, catalogues and ordering systems</p></article><article class="industry-card glass"><span class="industry-number">07</span><h3>Education & international organisations</h3><p class="industry-clients">Private schools, universities, training groups and NGOs</p><p class="industry-solutions">Websites, student portals and internal systems</p></article><article class="industry-card glass"><span class="industry-number">08</span><h3>Hospitality & luxury tourism</h3><p class="industry-clients">Hotel groups, lodges and travel operators</p><p class="industry-solutions">Booking journeys, websites and integrations</p></article>
+</div></div></section>
+    <!-- RECOGNITION -->
+    <section id="journey" class="section recognition-section dark-section">
+<div class="section-inner">
+<span class="section-tag" data-animate="slide-left">06 — HOW I ADD VALUE</span>
+<h2 class="section-title" data-animate="clip-reveal">One digital partner. A broader perspective.</h2>
+<p class="section-intro">The strongest digital outcomes happen when technology, customer experience and business goals are considered together.</p>
+<div class="recognition-grid">
+<div class="recognition-card glass" data-animate="fade-up"><span class="recognition-label">01 / BUILD</span><h3>Develop & improve</h3><p>Websites, web applications, internal tools, databases, integrations and existing digital systems.</p></div>
+<div class="recognition-card glass" data-animate="fade-up"><span class="recognition-label">02 / EXPERIENCE</span><h3>Design & communicate</h3><p>UI/UX, responsive interfaces, brand-aligned digital experiences, content and digital marketing.</p></div>
+<div class="recognition-card glass" data-animate="fade-up"><span class="recognition-label">03 / ENABLE</span><h3>Support & modernise</h3><p>IT troubleshooting, application support, AI tools, prompt engineering and smarter workflows.</p></div>
+</div>
+<div class="capability-stack"><span>SOFTWARE & DATA</span><p>JavaScript · TypeScript · React · Next.js · Node.js · HTML5 · CSS3 · REST APIs · PostgreSQL · Git & GitHub</p><span>DESIGN & MARKETING</span><p>Figma · UI/UX · Prototyping · Responsive Design · SEO · Content Strategy · Social Media · Email Marketing · Canva · Mailchimp</p><span>AI, IT & DELIVERY</span><p>AI Tool Integration · Prompt Engineering · Workflow Automation · Technical Troubleshooting · Application Support · Vercel · VS Code · Chrome DevTools</p></div>
+</div></section>
 
     <!-- CONTACT -->
     <section id="contact" class="section">
       <div class="section-inner">
-        <span class="section-tag" data-animate="slide-left">06 — CONTACT</span>
-        <h2 class="section-title" data-animate="clip-reveal">Let's work together</h2>
+        <span class="section-tag" data-animate="slide-left">08 — START A CONVERSATION</span>
+        <h2 class="section-title" data-animate="clip-reveal">What could we improve together?</h2>
         <div class="contact-grid">
           <div class="contact-info" data-animate="slide-left">
-            <p class="contact-desc">Have an interesting project, design concept, or marketing strategy you want to develop? Drop a line and let's link up.</p>
+            <p class="contact-desc">Have a project to build, a website to improve, or a technology role to discuss? Tell me what you’re working on and what you want to achieve.</p>
+            <p class="contact-availability">Open to software development opportunities, project work and remote collaboration.</p>
             <div class="contact-channels">
               <a href="mailto:methembemkhize89@gmail.com" class="contact-channel glass">
                 <i class="fas fa-envelope"></i>
@@ -833,20 +869,21 @@
               </a>
               <div class="contact-channel glass">
                 <i class="fas fa-map-marker-alt"></i>
-                <span>Available Globally / Remote</span>
+                <span>Victoria Falls, Zimbabwe · Open to local and remote opportunities</span>
               </div>
             </div>
             <div class="social-links">
-              <a href="https://github.com/Methembe11" target="_blank" class="social-link glass" aria-label="GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://www.linkedin.com/in/ayanda-mkhize-655a5942a/" target="_blank" class="social-link glass" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com/Methembe11" target="_blank" rel="noopener noreferrer" class="social-link glass" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
+              <a href="/Methembe_Mkhize_CV.pdf" download class="social-link glass cv-social-link" aria-label="Download CV" title="Download CV"><i class="fas fa-file-arrow-down"></i></a>
             </div>
           </div>
           <form class="contact-form glass" data-animate="slide-right" id="contactForm">
             <div class="form-row">
-              <input type="text" name="name" required placeholder="Your Name">
-              <input type="email" name="email" required placeholder="Your Email">
+              <input type="text" name="name" required maxlength="120" autocomplete="name" aria-label="Your name" placeholder="Your Name">
+              <input type="email" name="email" required maxlength="254" autocomplete="email" aria-label="Your email address" placeholder="Your Email">
             </div>
-            <textarea name="message" rows="5" required placeholder="Project Details / Message"></textarea>
+            <textarea name="message" rows="5" required maxlength="6000" aria-label="Your message" placeholder="Tell me a little about your project, goals and timeline"></textarea>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             <button type="submit" class="btn btn-primary btn-full">
               <span>Send Message</span>
               <i class="fas fa-paper-plane"></i>
@@ -857,6 +894,20 @@
     </section>
 
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="#home" class="footer-brand">Methembe Mkhize<span>.</span></a>
+      <p class="footer-note">Software development · Digital solutions · Technology</p>
+      <div class="footer-links">
+        <a href="mailto:methembemkhize89@gmail.com">Email</a>
+        
+        <a href="https://github.com/Methembe11" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="footer-copy">© <span id="footerYear">2026</span> Methembe Mkhize. All rights reserved.</p>
+    </div>
+  </footer>
+
 
   <!-- SCROLL PROGRESS -->
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -877,5 +928,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
   <script src="app.js"></script>
+
 </body>
 </html>
