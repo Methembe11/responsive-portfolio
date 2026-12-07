@@ -964,11 +964,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <h3>Result</h3>
         <p>VicFalls Televivi became a clean, accessible digital platform that successfully showcases community content, promotes local events, and provides an engaging user experience for residents and visitors alike.</p>
       `
-    }
-  };
-
-
-    ,"african-sun": {
+    },
+    "african-sun": {
       tag: "Hospitality · Website Redesign",
       title: "African Sun",
       body: `
