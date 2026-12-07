@@ -1149,7 +1149,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getMatchingCards() {
     return cards.filter(card => {
-      const industries = (card.getAttribute("data-industry") || "").trim().split(/\\s+/).filter(Boolean);
+      const industries = (card.getAttribute("data-industry") || "").trim().split(/\s+/).filter(Boolean);
       return activeFilter === "all" || industries.includes(activeFilter);
     });
   }
