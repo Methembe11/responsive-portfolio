@@ -5,7 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("touch-device");
   }
 
-  gsap.registerPlugin(ScrollTrigger);
+  // Animation libraries are optional; their absence must never disable site interactions.
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
 
   // ============================================
   // SOUND ENGINE (Web Audio API)
@@ -178,8 +181,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Start the site immediately; no blocking boot screen or artificial progress sequence.
-  initMainAnimations();
+  // Start animations when GSAP is available, without blocking core interactions if it fails.
+  try {
+    if (window.gsap) {
+      initMainAnimations();
+    }
+  } catch (error) {
+    console.warn("Portfolio animations could not initialise; core interactions remain available.", error);
+  }
 
   // ============================================
   // MAIN ANIMATIONS
