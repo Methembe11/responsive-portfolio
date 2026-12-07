@@ -1,5 +1,30 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+  // Bind case-study buttons before any optional scripts or animations run.
+  const projectsSection = document.getElementById("projects");
+  if (projectsSection) {
+    projectsSection.addEventListener("click", event => {
+      const button = event.target.closest(".btn-case-study");
+      if (!button || !projectsSection.contains(button)) return;
+
+      const card = button.closest(".project-card");
+      const modal = document.getElementById("caseModal");
+      const modalTag = document.getElementById("caseModalTag");
+      const modalTitle = document.getElementById("caseModalTitle");
+      const modalBody = document.getElementById("caseModalBody");
+      const panel = card && card.querySelector(".case-study-panel");
+      if (!card || !modal || !modalTag || !modalTitle || !modalBody) return;
+
+      modalTag.textContent = card.querySelector(".project-category")?.textContent?.trim() || "Selected work";
+      modalTitle.textContent = card.querySelector("h3")?.textContent?.trim() || "Project case study";
+      modalBody.innerHTML = panel ? panel.innerHTML : "<p>Case study details are being prepared.</p>";
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-expanded", "true");
+    });
+  }
+
   // Touch device detection
   if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
     document.body.classList.add("touch-device");
@@ -1132,20 +1157,7 @@ document.addEventListener("DOMContentLoaded", () => {
     panel.appendChild(button);
   });
 
-  // The Case Study action opens the full case-study modal directly.
-  document.querySelectorAll("#projects .btn-case-study").forEach(button => {
-    button.setAttribute("aria-haspopup", "dialog");
-    button.setAttribute("aria-expanded", "false");
-    const icon = button.querySelector("i");
-    if (icon) {
-      icon.className = "fas fa-arrow-up-right-from-square";
-      icon.setAttribute("aria-hidden", "true");
-    }
-    button.addEventListener("click", () => {
-      const card = button.closest(".project-card");
-      if (card) openCaseModal(card.getAttribute("data-case"));
-    });
-  });
+  // Case-study clicks are handled by the early delegated listener above.
 
   if (modalClose) modalClose.addEventListener("click", closeCaseModal);
   if (modalBackdrop) modalBackdrop.addEventListener("click", closeCaseModal);
