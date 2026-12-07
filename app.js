@@ -1123,6 +1123,21 @@ document.addEventListener("DOMContentLoaded", () => {
     panel.appendChild(button);
   });
 
+  // The Case Study action opens the full case-study modal directly.
+  document.querySelectorAll("#projects .btn-case-study").forEach(button => {
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-expanded", "false");
+    const icon = button.querySelector("i");
+    if (icon) {
+      icon.className = "fas fa-arrow-up-right-from-square";
+      icon.setAttribute("aria-hidden", "true");
+    }
+    button.addEventListener("click", () => {
+      const card = button.closest(".project-card");
+      if (card) openCaseModal(card.getAttribute("data-case"));
+    });
+  });
+
   if (modalClose) modalClose.addEventListener("click", closeCaseModal);
   if (modalBackdrop) modalBackdrop.addEventListener("click", closeCaseModal);
 
@@ -1161,9 +1176,4 @@ document.addEventListener("DOMContentLoaded", () => {
  });
  render();
 })();
-document.querySelectorAll('#projects .btn-case-study').forEach(button=>{
- button.addEventListener('click',()=>{
-  const panel=button.closest('.project-card')?.querySelector('.case-study-panel');if(!panel)return;
-  const open=!panel.classList.contains('active');panel.classList.toggle('active',open);button.classList.toggle('active',open);button.setAttribute('aria-expanded',String(open));
- });
-});
+
