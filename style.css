@@ -2223,3 +2223,702 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
 #projects .project-filter{white-space:nowrap;cursor:pointer}
 #projects .projects-empty{margin:1.25rem 0;padding:1rem 1.1rem;border:1px solid var(--border);color:var(--muted);font-size:.85rem}
 #projects .projects-empty[hidden]{display:none!important}
+
+
+/* =========================================================
+   MOBILE + TABLET EXPERIENCE
+   A deliberate layout for touch screens, not a scaled desktop
+   ========================================================= */
+
+/* Tablet: keep the editorial two-column structure, with tighter rhythm. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1.08fr) minmax(250px, .92fr);
+    gap: 2rem;
+    padding: 7.5rem 2rem 4.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(3.25rem, 6.2vw, 4.8rem);
+  }
+
+  .hero-video-frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  .section {
+    padding: 5rem 2rem;
+  }
+
+  .skills-grid,
+  .services-grid,
+  .projects-grid,
+  .industry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .project-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-filter {
+    flex: 0 0 auto;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 2rem;
+  }
+
+  .contact-form {
+    padding: 1.5rem;
+  }
+}
+
+/* Phones and compact tablets. */
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 82px;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  .nav {
+    padding: .7rem 1.1rem;
+    min-height: 64px;
+  }
+
+  .nav-inner {
+    min-height: 48px;
+  }
+
+  .nav-logo {
+    font-size: 1.65rem;
+  }
+
+  .nav-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 2px;
+    flex: 0 0 44px;
+  }
+
+  .mobile-nav {
+    padding: 5.5rem 1.25rem 2rem;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-nav ul {
+    width: min(100%, 420px);
+    margin: auto;
+    padding: 1rem 0;
+  }
+
+  .mobile-nav li {
+    margin: .35rem 0;
+    border-bottom: 1px solid rgba(247, 247, 245, .12);
+  }
+
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    padding: .55rem .2rem;
+    font-size: clamp(1.35rem, 5vw, 1.8rem);
+  }
+
+  /* Hero: tighter type rhythm, clearer calls to action and a landscape visual. */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1.65rem;
+    width: 100%;
+    min-height: 0;
+    padding: 6.2rem 1.2rem 2.8rem;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin: 0 0 1.05rem;
+    font-size: .56rem;
+    line-height: 1.65;
+    letter-spacing: .085em;
+  }
+
+  .hero-title {
+    margin: .15rem 0 .95rem;
+    font-size: clamp(3.2rem, 13.5vw, 4.35rem);
+    line-height: .94;
+    letter-spacing: -.06em;
+  }
+
+  .hero-role {
+    margin: 0 0 .85rem;
+    font-size: .94rem;
+    line-height: 1.5;
+  }
+
+  .hero-desc {
+    max-width: 42rem;
+    margin: 0 0 1rem;
+    font-size: .91rem;
+    line-height: 1.72;
+  }
+
+  .hero-recognition {
+    max-width: 42rem;
+    margin: 0 0 1.1rem;
+    font-size: .72rem;
+    line-height: 1.68;
+  }
+
+  .hero-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+    margin: 1.15rem 0 1.15rem;
+  }
+
+  .hero-buttons .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: .75rem .55rem;
+    font-size: .63rem;
+    line-height: 1.35;
+    letter-spacing: .045em;
+    text-align: center;
+  }
+
+  .hero-footnote {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: .45rem;
+    width: 100%;
+    font-size: .53rem;
+    line-height: 1.55;
+    letter-spacing: .075em;
+  }
+
+  .hero-footnote span:nth-child(even) {
+    display: none;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: none;
+    align-self: stretch;
+    margin: 0;
+  }
+
+  .hero-video-frame {
+    width: 100%;
+    max-height: 230px;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero-robot-video {
+    object-position: center 42%;
+  }
+
+  .portrait-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .8rem .9rem;
+    font-size: .52rem;
+  }
+
+  /* The value strip becomes a single swipeable editorial rail. */
+  .value-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 1rem;
+    width: 100%;
+    padding: .95rem 1.2rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .value-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .value-strip span {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: .58rem;
+  }
+
+  .value-strip i {
+    flex: 0 0 4px;
+    width: 4px;
+    height: 4px;
+  }
+
+  /* Consistent section spacing and readable editorial headings. */
+  .section {
+    padding: 4.15rem 1.2rem;
+  }
+
+  .section-inner {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .section-tag {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: .58rem;
+    line-height: 1.6;
+    letter-spacing: .11em;
+  }
+
+  .section-title {
+    max-width: 100%;
+    margin-bottom: 1.35rem;
+    font-size: clamp(2.25rem, 9.2vw, 3.15rem);
+    line-height: 1.02;
+    letter-spacing: -.045em;
+    overflow-wrap: anywhere;
+  }
+
+  .section-intro {
+    margin: 0 0 1.6rem;
+    font-size: .9rem;
+    line-height: 1.75;
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+
+  .about-statement p,
+  .about-aside-line p {
+    font-size: .9rem;
+    line-height: 1.8;
+  }
+
+  .about-statement p {
+    margin-bottom: 1rem;
+  }
+
+  .about-aside {
+    padding-top: .25rem;
+  }
+
+  .about-aside-line {
+    gap: .9rem;
+    padding: .9rem 0;
+  }
+
+  /* Skills remain grouped, with the individual skills arranged in two columns. */
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .85rem;
+  }
+
+  .skill-card {
+    min-width: 0;
+    padding: 1.25rem;
+  }
+
+  .skill-header {
+    margin-bottom: .9rem;
+  }
+
+  .skill-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .35rem .5rem;
+  }
+
+  .skill-item {
+    min-width: 0;
+    gap: .5rem;
+    padding: .45rem .25rem;
+    font-size: .78rem;
+    line-height: 1.4;
+  }
+
+  .skill-item span {
+    overflow-wrap: anywhere;
+  }
+
+  .skill-item i {
+    flex: 0 0 16px;
+    width: 16px;
+    text-align: center;
+  }
+
+  /* Service and capability cards become full-width reading panels. */
+  .services-grid,
+  .industry-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+  }
+
+  .service-card,
+  .industry-card {
+    min-width: 0;
+    min-height: 0;
+    padding: 1.3rem;
+  }
+
+  .service-card > i {
+    top: 1.35rem;
+    right: 1.3rem;
+  }
+
+  .service-card h3,
+  .industry-card h3 {
+    max-width: calc(100% - 1.2rem);
+    font-size: 1.55rem;
+    line-height: 1.12;
+  }
+
+  .service-card p,
+  .industry-card p {
+    font-size: .86rem;
+    line-height: 1.7;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+
+  .service-tags span {
+    max-width: 100%;
+    font-size: .62rem;
+  }
+
+  /* Project filters are a horizontal swipe rail, never a stack of rows. */
+  #projects .project-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .5rem;
+    width: calc(100% + 2.4rem);
+    margin: 1.2rem -1.2rem .85rem;
+    padding: .2rem 1.2rem .75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  #projects .project-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  #projects .project-filter {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: .65rem .85rem;
+    font-size: .7rem;
+    scroll-snap-align: start;
+  }
+
+  .projects-note {
+    margin: .6rem 0 1.2rem;
+    font-size: .82rem;
+    line-height: 1.7;
+  }
+
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .project-card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .project-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-body {
+    min-width: 0;
+    padding: 1.1rem;
+  }
+
+  .project-body h3 {
+    font-size: 1.45rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .project-body p {
+    font-size: .85rem;
+    line-height: 1.7;
+  }
+
+  .project-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+    align-items: stretch;
+    gap: .5rem;
+    padding-top: 1rem;
+  }
+
+  #projects .project-actions .btn-project-primary,
+  #projects .project-actions .btn-case-study {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: .65rem .45rem;
+    font-size: .62rem;
+    line-height: 1.35;
+    letter-spacing: .045em;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .project-actions .project-github-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .projects-more-wrap {
+    padding: 0;
+  }
+
+  .projects-more-btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* Contact becomes a simple, thumb-friendly single-column flow. */
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+
+  .contact-desc {
+    margin-bottom: 1.2rem;
+    font-size: .93rem;
+    line-height: 1.75;
+  }
+
+  .contact-channels {
+    gap: .65rem;
+  }
+
+  .contact-channel {
+    min-width: 0;
+    min-height: 52px;
+    padding: .8rem;
+    gap: .7rem;
+  }
+
+  .contact-channel span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: .78rem;
+  }
+
+  .contact-form {
+    gap: .9rem;
+    padding: 1.1rem;
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    min-width: 0;
+    min-height: 48px;
+    padding: .85rem .9rem;
+    font-size: 16px;
+  }
+
+  .contact-form textarea {
+    min-height: 140px;
+  }
+
+  .contact-form .btn {
+    min-height: 48px;
+  }
+
+  /* Footer, overlays and touch behaviour. */
+  .site-footer {
+    padding: 2.5rem 1.2rem 1.8rem;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem 1rem;
+  }
+
+  .footer-copy {
+    grid-column: auto;
+    line-height: 1.7;
+  }
+
+  .case-modal-content {
+    width: calc(100% - 1.25rem);
+    max-height: 88dvh;
+    padding: 1.2rem;
+  }
+
+  .case-modal-title {
+    font-size: clamp(2.1rem, 9vw, 2.8rem);
+  }
+
+  .case-modal-body p,
+  .case-modal-body li {
+    font-size: .88rem;
+    line-height: 1.75;
+  }
+
+  #cursorDot,
+  #cursorRing {
+    display: none !important;
+  }
+
+  .sound-toggle {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* Very small phones: protect the layout without compressing the content. */
+@media (max-width: 380px) {
+  .hero {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 13.5vw, 3.5rem);
+  }
+
+  .hero-buttons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-buttons .btn {
+    min-height: 46px;
+  }
+
+  .hero-footnote {
+    gap: .35rem;
+    font-size: .49rem;
+  }
+
+  .section {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  #projects .project-filters {
+    width: calc(100% + 2rem);
+    margin-right: -1rem;
+    margin-left: -1rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .project-actions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .project-actions .project-github-link {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+/* Touch devices should not depend on hover to reveal useful content. */
+@media (hover: none) and (pointer: coarse) {
+  .project-card:hover,
+  .service-card:hover,
+  .industry-card:hover,
+  .skill-card:hover {
+    transform: none;
+  }
+
+  .project-filter,
+  .btn,
+  .nav-toggle,
+  .mobile-link {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .value-strip,
+  .project-filters {
+    scroll-behavior: auto;
+  }
+}
