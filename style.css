@@ -3070,3 +3070,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
   background: #F7F7F5 !important;
   border-color: #F7F7F5 !important;
 }
+
+/* Keep the primary navigation in view while scrolling on desktop and mobile. */
+.nav {
+  position: sticky !important;
+  top: 0;
+  left: auto;
+  right: auto;
+  width: 100%;
+  z-index: 101;
+}
